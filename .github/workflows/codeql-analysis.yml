@@ -11,14 +11,10 @@
 #
 name: "CodeQL"
 
+# Automatic triggers (push / pull_request / schedule) disabled for the fork.
+# Run manually from the Actions tab if needed.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ main ]
-  schedule:
-    - cron: '38 13 * * 0'
+  workflow_dispatch:
 
 jobs:
   analyze:

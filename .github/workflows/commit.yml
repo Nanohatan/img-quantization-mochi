@@ -1,8 +1,9 @@
 name: Test
+# Automatic triggers (push / pull_request / schedule) disabled for the fork.
+# Run manually from the Actions tab if needed.
 on:
-  push:
-    branches-ignore:
-      - main
+  workflow_dispatch:
+
 jobs:
   test:
     runs-on: ubuntu-20.04
