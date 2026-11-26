@@ -1,0 +1,6 @@
+# Keep the host's node_modules and git data out of the image
+**/node_modules
+.git
+reports
+dist
+phase0-*.log
