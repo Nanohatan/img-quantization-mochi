@@ -1,2 +1,7 @@
 packages:
   - 'packages/**'
+# Dependencies allowed to run install scripts (pnpm 10.26+ asks otherwise).
+# esbuild: fetches/validates its native binary; fsevents: macOS file watcher (optional).
+allowBuilds:
+  esbuild: true
+  fsevents: true
