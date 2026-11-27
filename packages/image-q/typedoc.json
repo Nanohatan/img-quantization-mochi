@@ -3,11 +3,10 @@
   "out": "./docs",
   "theme": "default",
   "tsconfig": "tsconfig.compile.json",
-  "exclude": "**/*.spec.ts",
+  "exclude": ["**/*.spec.ts"],
 
   "excludePrivate": true,
   "excludeExternals": true,
-  "listInvalidSymbolLinks": true,
 
   "readme": "API-README.md"
 }

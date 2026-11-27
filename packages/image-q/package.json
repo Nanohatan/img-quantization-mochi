@@ -53,7 +53,7 @@
     "@types/pngjs": "3.3.0",
     "gh-pages": "6.3.0",
     "pngjs": "3.3.3",
-    "typedoc": "0.22.10"
+    "typedoc": "0.28.20"
   },
   "dependencies": {
     "@types/node": "^26.6.10"
