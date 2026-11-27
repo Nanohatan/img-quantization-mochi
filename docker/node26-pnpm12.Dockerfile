@@ -7,7 +7,7 @@
 # 2) Build the test image from that lockfile:
 #      docker build -f docker/node26-pnpm12.Dockerfile --target test -t iq-node26 .
 # 3) Run the tests:
-#      docker run --rm iq-node26
+#      docker run --rm iq-node26   (runs docker/run-tests.sh)
 ARG NODE_VERSION=26.13.1
 FROM node:${NODE_VERSION}-slim AS base
 ARG PNPM_VERSION=12.23.0
@@ -28,7 +28,8 @@ FROM base AS test
 COPY . .
 # --frozen-lockfile: fail instead of silently changing pnpm-lock.yaml
 RUN pnpm install --frozen-lockfile
-# --ci: never write or update snapshots, only compare against the committed ones.
-# Call jest via exec: pnpm 12 forwards a literal "--" to the script ("pnpm test -- --ci" -> "jest -- --ci"),
+# Safety net: jest (unit + snapshots, --ci so snapshots are never written),
+# build of every package, and the test-cases (ESM/CJS/webpack loading of the built dist).
+# Note: call jest via exec; pnpm 12 forwards a literal "--" ("pnpm test -- --ci" -> "jest -- --ci"),
 # which makes jest treat "--ci" as a test path pattern and find no tests.
-CMD ["sh", "-c", "echo node $(node -v) / pnpm $(pnpm -v) / jest $(pnpm --filter image-q exec jest --version) && pnpm --filter image-q exec jest --ci"]
+CMD ["sh", "docker/run-tests.sh"]
