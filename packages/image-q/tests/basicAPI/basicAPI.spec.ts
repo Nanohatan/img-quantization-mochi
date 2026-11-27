@@ -6,13 +6,28 @@ import {
   utils,
 } from '../../src';
 
+// Deterministic pseudo-random numbers in [0, 1) (mulberry32), so a failing run
+// can be reproduced with the same input image. Change SEED to try another image.
+const SEED = 0x1a2b3c4d;
+function createRandom(seed: number) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 let pointContainer: utils.PointContainer;
 beforeEach(function () {
+  const random = createRandom(SEED);
   const width = 16;
   const height = 16;
   const imageArray = [];
   for (var i = 0; i < width * height * 4; i++) {
-    imageArray[i] = (Math.random() * 256) | 0;
+    imageArray[i] = (random() * 256) | 0;
   }
   pointContainer = utils.PointContainer.fromUint8Array(
     imageArray,
