@@ -56,6 +56,6 @@
     "typedoc": "0.22.10"
   },
   "dependencies": {
-    "@types/node": "16.9.1"
+    "@types/node": "^26.6.10"
   }
 }

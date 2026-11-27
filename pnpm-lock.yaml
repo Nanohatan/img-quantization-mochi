@@ -25,10 +25,10 @@ importers:
         version: 0.3.4
       ts-jest:
         specifier: ^27.1.2
-        version: 27.1.5(@babel/core@7.29.13(supports-color@8.1.1))(@types/jest@27.0.3)(babel-jest@27.5.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.14.54)(jest@27.5.1(supports-color@8.1.1))(typescript@4.5.4)
+        version: 27.1.5(@babel/core@7.29.13(supports-color@8.1.1))(@types/jest@27.0.3)(babel-jest@27.5.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.14.54)(jest@27.5.1(supports-color@8.1.1))(typescript@5.9.3)
       typescript:
-        specifier: 4.5.4
-        version: 4.5.4
+        specifier: ~5.9.0
+        version: 5.9.3
 
   packages/demo:
     devDependencies:
@@ -42,8 +42,8 @@ importers:
   packages/image-q:
     dependencies:
       '@types/node':
-        specifier: 16.9.1
-        version: 16.9.1
+        specifier: ^26.6.10
+        version: 26.6.10
     devDependencies:
       '@types/pngjs':
         specifier: 3.3.0
@@ -56,7 +56,7 @@ importers:
         version: 3.3.3
       typedoc:
         specifier: 0.22.10
-        version: 0.22.10(typescript@4.5.4)
+        version: 0.22.10(typescript@5.9.3)
 
   packages/test-cases/imports/node-import-mjs:
     devDependencies:
@@ -65,7 +65,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
 
   packages/test-cases/imports/node-import-type-module-js:
     devDependencies:
@@ -74,7 +74,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
 
   packages/test-cases/imports/node-require-cjs:
     devDependencies:
@@ -83,7 +83,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
 
   packages/test-cases/imports/node-require-js:
     devDependencies:
@@ -92,7 +92,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
 
   packages/test-cases/imports/vite:
     devDependencies:
@@ -101,7 +101,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
       vite:
         specifier: ^8.0.0
         version: 8.4.0(@types/node@26.6.10)(esbuild@0.14.54)(terser@5.51.4)(yaml@2.9.1)
@@ -113,7 +113,7 @@ importers:
         version: link:../../../image-q
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
       webpack:
         specifier: ^5.65.0
         version: 5.113.0(esbuild@0.14.54)(lightningcss@1.33.0)(postcss@8.5.33)(webpack-cli@7.3.1)
@@ -131,7 +131,7 @@ importers:
         version: image-q@3.0.5
       tap:
         specifier: ^21.8.1
-        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4)
+        version: 21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3)
       webpack:
         specifier: ^5.65.0
         version: 5.113.0(esbuild@0.14.54)(lightningcss@1.33.0)(postcss@8.5.33)(webpack-cli@7.3.1)
@@ -151,8 +151,8 @@ importers:
   packages/usage-examples/node.js:
     devDependencies:
       '@types/node':
-        specifier: 16.9.1
-        version: 16.9.1
+        specifier: ^26.6.10
+        version: 26.6.10
       image-q:
         specifier: workspace:*
         version: link:../../image-q
@@ -3166,11 +3166,6 @@ packages:
     peerDependencies:
       typescript: 4.0.x || 4.1.x || 4.2.x || 4.3.x || 4.4.x || 4.5.x
 
-  typescript@4.5.4:
-    resolution: {integrity: sha512-VgYs2A2QIRuGphtzFV7aQJduJ2gyfTljngLzjpfW9FoYZF6xuw1W0vW9ghCKLfcWrCFxK81CSGRAvS1pn4fIUg==}
-    engines: {node: '>=4.2.0'}
-    hasBin: true
-
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
@@ -3704,22 +3699,6 @@ snapshots:
       minipass: 7.1.3
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
-
-  '@isaacs/ts-node-temp-fork-for-pr-2009@10.9.7(@types/node@26.6.10)(typescript@4.5.4)':
-    dependencies:
-      '@cspotcode/source-map-support': 0.8.1
-      '@tsconfig/node14': 14.1.10
-      '@tsconfig/node16': 16.1.10
-      '@tsconfig/node18': 18.2.8
-      '@tsconfig/node20': 20.1.11
-      '@types/node': 26.6.10
-      acorn: 8.19.0
-      acorn-walk: 8.3.5
-      arg: 4.1.3
-      diff: 4.0.4
-      make-error: 1.3.6
-      typescript: 4.5.4
-      v8-compile-cache-lib: 3.0.1
 
   '@isaacs/ts-node-temp-fork-for-pr-2009@10.9.7(@types/node@26.6.10)(typescript@5.9.3)':
     dependencies:
@@ -4333,16 +4312,6 @@ snapshots:
       - '@types/node'
       - react
       - react-dom
-
-  '@tapjs/typescript@3.5.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.10)(typescript@4.5.4)':
-    dependencies:
-      '@isaacs/ts-node-temp-fork-for-pr-2009': 10.9.7(@types/node@26.6.10)(typescript@4.5.4)
-      '@tapjs/core': 4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - typescript
 
   '@tapjs/typescript@3.5.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.10)(typescript@5.9.3)':
     dependencies:
@@ -6719,7 +6688,7 @@ snapshots:
       yaml: 2.9.1
       yaml-types: 0.4.0(yaml@2.9.1)
 
-  tap@21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@4.5.4):
+  tap@21.8.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.9.3):
     dependencies:
       '@tapjs/after': 3.3.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@tapjs/after-each': 4.3.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
@@ -6738,7 +6707,7 @@ snapshots:
       '@tapjs/spawn': 4.3.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@tapjs/stdin': 4.3.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@tapjs/test': 4.4.11(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@tapjs/typescript': 3.5.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.10)(typescript@4.5.4)
+      '@tapjs/typescript': 3.5.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.10)(typescript@5.9.3)
       '@tapjs/worker': 4.3.13(@tapjs/core@4.6.1(@types/node@26.6.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       resolve-import: 2.4.2
     transitivePeerDependencies:
@@ -6827,7 +6796,7 @@ snapshots:
 
   trivial-deferred@2.0.0: {}
 
-  ts-jest@27.1.5(@babel/core@7.29.13(supports-color@8.1.1))(@types/jest@27.0.3)(babel-jest@27.5.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.14.54)(jest@27.5.1(supports-color@8.1.1))(typescript@4.5.4):
+  ts-jest@27.1.5(@babel/core@7.29.13(supports-color@8.1.1))(@types/jest@27.0.3)(babel-jest@27.5.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.14.54)(jest@27.5.1(supports-color@8.1.1))(typescript@5.9.3):
     dependencies:
       bs-logger: 0.2.6
       fast-json-stable-stringify: 2.1.0
@@ -6837,7 +6806,7 @@ snapshots:
       lodash.memoize: 4.1.2
       make-error: 1.3.6
       semver: 7.8.6
-      typescript: 4.5.4
+      typescript: 5.9.3
       yargs-parser: 20.2.9
     optionalDependencies:
       '@babel/core': 7.29.13(supports-color@8.1.1)
@@ -6883,16 +6852,14 @@ snapshots:
     dependencies:
       is-typedarray: 1.0.0
 
-  typedoc@0.22.10(typescript@4.5.4):
+  typedoc@0.22.10(typescript@5.9.3):
     dependencies:
       glob: 7.2.3
       lunr: 2.3.9
       marked: 3.0.8
       minimatch: 3.1.5
       shiki: 0.9.15
-      typescript: 4.5.4
-
-  typescript@4.5.4: {}
+      typescript: 5.9.3
 
   typescript@5.9.3: {}
 
