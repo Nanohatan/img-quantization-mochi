@@ -4,13 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "vite build && tap --no-coverage --reporter=tap ./dist/main.mjs"
+    "test": "vite build && tap --disable-coverage --reporter=tap ./dist/main.mjs"
   },
   "keywords": [],
   "license": "MIT",
   "devDependencies": {
     "image-q": "workspace:*",
-    "tap": "^15.1.6",
+    "tap": "^21.8.1",
     "vite": "^8.0.0"
   }
 }

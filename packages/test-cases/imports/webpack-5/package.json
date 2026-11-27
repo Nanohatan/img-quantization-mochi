@@ -3,15 +3,15 @@
   "name": "imports-webpack-5",
   "version": "1.0.0",
   "scripts": {
-    "test": "webpack && tap --no-coverage --reporter=tap ./dist/main.js"
+    "test": "webpack && tap --disable-coverage --reporter=tap ./dist/main.js"
   },
   "keywords": [],
   "author": "Igor Bezkrovnyi",
   "license": "MIT",
   "devDependencies": {
     "image-q": "workspace:*",
-    "tap": "^15.1.6",
+    "tap": "^21.8.1",
     "webpack": "^5.65.0",
-    "webpack-cli": "^4.9.1"
+    "webpack-cli": "^7.3.1"
   }
 }

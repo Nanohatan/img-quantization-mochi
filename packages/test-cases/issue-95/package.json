@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "test case for https://github.com/ibezkrovnyi/image-quantization/issues/95",
   "scripts": {
-    "test": "webpack && tap --no-coverage --reporter=tap ./dist/main.js"
+    "test": "webpack && tap --disable-coverage --reporter=tap ./dist/main.js"
   },
   "keywords": [],
   "author": "Igor Bezkrovnyi",
@@ -12,8 +12,8 @@
   "devDependencies": {
     "image-q-bad": "npm:image-q@3.0.5",
     "image-q": "workspace:*",
-    "tap": "^15.1.6",
+    "tap": "^21.8.1",
     "webpack": "^5.65.0",
-    "webpack-cli": "^4.9.1"
+    "webpack-cli": "^7.3.1"
   }
 }
