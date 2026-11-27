@@ -28,7 +28,7 @@ export function getFiles() {
     }>);
 }
 
-const getFile = (file: string) => {
+export const getFile = (file: string) => {
   const dir = path.join(__dirname, 'images');
   const decoded = decodePng(path.join(dir, file));
   return {
