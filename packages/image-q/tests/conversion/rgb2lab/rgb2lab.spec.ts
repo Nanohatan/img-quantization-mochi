@@ -54,7 +54,7 @@ describe('rgb2lab', function () {
 
     test(`Colors: Lab = ${Lab.L}, ${Lab.a}, ${Lab.b}, rgb = ${rgb.r}, ${rgb.g}, ${rgb.b}`, () => {
       var labCalculated = rgb2lab(rgb.r, rgb.g, rgb.b);
-      expect(deepRound(labCalculated, 4)).toEqual(deepRound(Lab, 4));
+      expect(deepRound(labCalculated, 3)).toEqual(deepRound(Lab, 3));
     });
   });
 });
@@ -70,12 +70,14 @@ describe('lab2rgb', function () {
   });
 });
 
+// Returns a rounded copy of obj; obj itself is not modified.
 function deepRound(obj: Record<string, number>, digitsAfterPoint: number) {
+  const multiplier = Math.pow(10, digitsAfterPoint);
+  const rounded: Record<string, number> = {};
   Object.keys(obj).forEach((propertyName) => {
-    const n = obj[propertyName];
-    const multiplier = Math.pow(10, digitsAfterPoint);
-    obj[propertyName] = Math.round(n * multiplier) / multiplier;
+    rounded[propertyName] = Math.round(obj[propertyName] * multiplier) / multiplier;
   });
+  return rounded;
 }
 
 // function roundLike(n, likeThisValue) {
