@@ -11,6 +11,6 @@
   "license": "MIT",
   "dependencies": {
     "image-q": "workspace:*",
-    "pngjs": "^3.0.0"
+    "pngjs": "^7.0.0"
   }
 }

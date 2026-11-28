@@ -40,14 +40,14 @@ importers:
         version: 26.6.10
     devDependencies:
       '@types/pngjs':
-        specifier: 3.3.0
-        version: 3.3.0
+        specifier: 6.0.5
+        version: 6.0.5
       gh-pages:
         specifier: 6.3.0
         version: 6.3.0
       pngjs:
-        specifier: 3.3.3
-        version: 3.3.3
+        specifier: 7.0.0
+        version: 7.0.0
       typedoc:
         specifier: 0.28.20
         version: 0.28.20(typescript@6.0.3)
@@ -139,8 +139,8 @@ importers:
         specifier: workspace:*
         version: link:../../image-q
       pngjs:
-        specifier: ^3.0.0
-        version: 3.4.0
+        specifier: ^7.0.0
+        version: 7.0.0
 
   packages/usage-examples/node.js:
     devDependencies:
@@ -1156,8 +1156,8 @@ packages:
   '@types/node@26.6.10':
     resolution: {integrity: sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg==}
 
-  '@types/pngjs@3.3.0':
-    resolution: {integrity: sha512-/Ln+QGL4c8dms6iT0EcvDJQ/pRtIJ0HApr4edgQSz+8ztkmDXGawJWLxwinQ4hlqYQW/5CcQG7qOdekV0gAHfg==}
+  '@types/pngjs@6.0.5':
+    resolution: {integrity: sha512-0k5eKfrA83JOZPppLtS2C7OUtyNAl2wKNxfyYl9Q5g9lPkgBl/9hNyAu6HuEH2J4XmIv2znEpkDd0SaZVxW6iQ==}
 
   '@types/stack-utils@2.0.3':
     resolution: {integrity: sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==}
@@ -2715,13 +2715,9 @@ packages:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
     engines: {node: '>=8'}
 
-  pngjs@3.3.3:
-    resolution: {integrity: sha512-1n3Z4p3IOxArEs1VRXnZ/RXdfEniAUS9jb68g58FIXMNkPJeZd+Qh4Uq7/e0LVxAQGos1eIUrqrt4FpjdnEd+Q==}
-    engines: {node: '>=4.0.0'}
-
-  pngjs@3.4.0:
-    resolution: {integrity: sha512-NCrCHhWmnQklfH4MtJMRjZ2a8c80qXeMlQMv2uVp9ISJMTt562SbGd6n2oq0PaPgKm7Z6pL9E2UlLIhC+SHL3w==}
-    engines: {node: '>=4.0.0'}
+  pngjs@7.0.0:
+    resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
+    engines: {node: '>=14.19.0'}
 
   polite-json@5.0.0:
     resolution: {integrity: sha512-OLS/0XeUAcE8a2fdwemNja+udKgXNnY6yKVIXqAD2zVRx1KvY6Ato/rZ2vdzbxqYwPW0u6SCNC/bAMPNzpzxbw==}
@@ -4537,9 +4533,9 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/pngjs@3.3.0':
+  '@types/pngjs@6.0.5':
     dependencies:
-      '@types/node': 16.9.1
+      '@types/node': 26.6.10
 
   '@types/stack-utils@2.0.3': {}
 
@@ -6159,9 +6155,7 @@ snapshots:
     dependencies:
       find-up: 4.1.0
 
-  pngjs@3.3.3: {}
-
-  pngjs@3.4.0: {}
+  pngjs@7.0.0: {}
 
   polite-json@5.0.0: {}
 
