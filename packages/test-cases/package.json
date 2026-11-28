@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "test-cases",
+  "version": "1.0.0",
+  "description": "Load image-q from its packed tarball (as published) in Node ESM/CJS and in apps bundled with Vite and webpack",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "webpack": "^5.65.0",
+    "webpack-cli": "^7.3.1"
+  }
+}

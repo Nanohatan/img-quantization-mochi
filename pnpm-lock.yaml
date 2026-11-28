@@ -49,59 +49,11 @@ importers:
         specifier: 0.28.20
         version: 0.28.20(typescript@6.0.3)
 
-  packages/test-cases/imports/node-import-mjs:
+  packages/test-cases:
     devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
-
-  packages/test-cases/imports/node-import-type-module-js:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
-
-  packages/test-cases/imports/node-require-cjs:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
-
-  packages/test-cases/imports/node-require-js:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
-
-  packages/test-cases/imports/vite:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
       vite:
         specifier: ^8.0.0
         version: 8.4.0(@types/node@26.6.10)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
-
-  packages/test-cases/imports/webpack-5:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../../image-q
-      webpack:
-        specifier: ^5.65.0
-        version: 5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(uglify-js@3.19.3)(webpack-cli@7.3.1)
-      webpack-cli:
-        specifier: ^7.3.1
-        version: 7.3.1(json5@2.2.3)(webpack@5.113.0)
-
-  packages/test-cases/issue-95:
-    devDependencies:
-      image-q:
-        specifier: workspace:*
-        version: link:../../image-q
-      image-q-bad:
-        specifier: npm:image-q@3.0.5
-        version: image-q@3.0.5
       webpack:
         specifier: ^5.65.0
         version: 5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(uglify-js@3.19.3)(webpack-cli@7.3.1)
@@ -843,9 +795,6 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@16.9.1':
-    resolution: {integrity: sha512-QpLcX9ZSsq3YYUUnD3nFDY8H7wctAhQj/TFKL8Ya8v5fMm3CFXxo8zStsLAl780ltoYoo1WvKUVGBQK+1ifr7g==}
-
   '@types/node@26.6.10':
     resolution: {integrity: sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg==}
 
@@ -1396,9 +1345,6 @@ packages:
   human-signals@2.1.0:
     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
     engines: {node: '>=10.17.0'}
-
-  image-q@3.0.5:
-    resolution: {integrity: sha512-VtfoYxlEhcSmOq7EEbwp6XbjaWrwAZkT0c6TrTNzIzrLEyq3WZNvWZ7RqXV1P6w4kOAzy4RuLGE1De8FhuyZJA==}
 
   import-local@3.2.0:
     resolution: {integrity: sha512-2SPlun1JUPWoM6t3F0dw0FkCF/jWY8kttcY4f599GLTSjh2OCuuhdTkJQsEcZzBqbXZGKMK2OqW1oZsjtf/gQA==}
@@ -3036,8 +2982,6 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@16.9.1': {}
-
   '@types/node@26.6.10':
     dependencies:
       undici-types: 8.9.0
@@ -3552,10 +3496,6 @@ snapshots:
   html-escaper@2.0.2: {}
 
   human-signals@2.1.0: {}
-
-  image-q@3.0.5:
-    dependencies:
-      '@types/node': 16.9.1
 
   import-local@3.2.0:
     dependencies:

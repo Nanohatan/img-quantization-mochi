@@ -1,1 +1,0 @@
-require('./static-require.cjs');

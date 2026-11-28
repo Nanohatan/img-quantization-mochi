@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPaletteSync, applyPaletteSync, utils } from 'image-q';
 
-// Run the basic API end to end on a 4x4 gradient, to check the bundled code works,
+// Run the basic API end to end on a 4x4 gradient, to check the packed code works,
 // not only that its exports resolve.
 test('quantize a 4x4 image with the basic API', () => {
   const width = 4;
