@@ -10,7 +10,7 @@
     "prettier": "^2.5.1",
     "shx": "^0.3.3",
     "ts-jest": "^29.4.15",
-    "typescript": "~5.9.0"
+    "typescript": "~6.0.0"
   },
   "scripts": {
     "format": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --write --ignore-path .gitignore"

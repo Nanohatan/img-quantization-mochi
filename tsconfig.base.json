@@ -7,8 +7,7 @@
 
     "module": "esnext",
     "target": "esnext",
-    "moduleResolution": "node",
-    "downlevelIteration": true,
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
 
     "lib": ["dom", "esnext"],

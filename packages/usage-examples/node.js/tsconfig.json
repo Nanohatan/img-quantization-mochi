@@ -4,7 +4,7 @@
     "outDir": "dist",
     "tsBuildInfoFile": "./node_modules/.cache/tsc/tsconfig.tsbuildinfo",
     "module": "CommonJS",
-    "target": "es5"
+    "target": "es2020"
   },
   "include": ["src/**/*", "tests/**/*"]
 }
