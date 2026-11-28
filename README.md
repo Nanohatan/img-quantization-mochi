@@ -5,6 +5,7 @@
 > (current Node/pnpm/TypeScript, fewer dependencies). The quantization
 > algorithms are unchanged and covered by the original snapshot tests.
 >
+> - Demo: https://nanohatan.github.io/img-quantization-mochi/demo/
 > - Not published to npm. `npm install image-q` installs the upstream package.
 > - All credit for the library goes to the original author. See [LICENSE](LICENSE).
 

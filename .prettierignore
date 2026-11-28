@@ -1,6 +1,4 @@
 # Files prettier must not rewrite (prettier 3 also reads .gitignore)
 pnpm-lock.yaml
-# vendored third-party library
-packages/demo/lib/
 # generated output
 packages/usage-examples/apply-palette-from-file/out/

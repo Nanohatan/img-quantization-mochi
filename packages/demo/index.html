@@ -1,34 +1,138 @@
-<!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta charset="UTF-8">
-    <title></title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>img-quantization-mochi demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="dist/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>img-quantization-mochi demo</h1>
+      <p>
+        Pick an image (or drop your own anywhere on the page), choose the
+        options, and compare the result. Quantization runs in your browser. Fork
+        of
+        <a href="https://github.com/ibezkrovnyi/image-quantization"
+          >ibezkrovnyi/image-quantization</a
+        >
+        &middot;
+        <a href="https://github.com/Nanohatan/img-quantization-mochi">source</a>
+      </p>
+    </header>
 
-    <link rel="stylesheet" href="lib/webix/webix.css" type="text/css" charset="utf-8">
-    <script src="lib/webix/webix_debug.js" type="text/javascript" charset="utf-8"></script>
-    <script src="dist/app.js" type="text/javascript" charset="utf-8"></script>
-    <style>
-        .image-semi-transparent-background {
-            background-image:
-            -moz-linear-gradient(45deg, #EEE 25%, transparent 25%),
-            -moz-linear-gradient(-45deg, #EEE 25%, transparent 25%),
-            -moz-linear-gradient(45deg, transparent 75%, #EEE 75%),
-            -moz-linear-gradient(-45deg, transparent 75%, #EEE 75%);
-            background-image:
-            -webkit-gradient(linear, 0 100%, 100% 0, color-stop(.25, #EEE), color-stop(.25, transparent)),
-            -webkit-gradient(linear, 0 0, 100% 100%, color-stop(.25, #EEE), color-stop(.25, transparent)),
-            -webkit-gradient(linear, 0 100%, 100% 0, color-stop(.75, transparent), color-stop(.75, #EEE)),
-            -webkit-gradient(linear, 0 0, 100% 100%, color-stop(.75, transparent), color-stop(.75, #EEE));
+    <main>
+      <aside>
+        <form id="options">
+          <label>
+            Colors
+            <select name="colors">
+              <option>2</option>
+              <option>4</option>
+              <option>16</option>
+              <option>64</option>
+              <option>128</option>
+              <option selected>256</option>
+              <option>512</option>
+              <option>1024</option>
+              <option>2048</option>
+              <option>8192</option>
+            </select>
+          </label>
+          <label>
+            Color distance equation
+            <select name="distance">
+              <option value="1">Euclidean</option>
+              <option value="2" selected>Manhattan</option>
+              <option value="3">CIEDE2000</option>
+              <option value="4">CIE94 Textiles</option>
+              <option value="5">CIE94 GraphicArts</option>
+              <option value="6">
+                Euclidean BT709 NoAlpha (default for RGBQuant)
+              </option>
+              <option value="7">Euclidean BT709</option>
+              <option value="8">Manhattan BT709</option>
+              <option value="9">CMetric</option>
+              <option value="10">PNGQuant</option>
+              <option value="11">Manhattan Nommyde</option>
+            </select>
+          </label>
+          <label>
+            Quantization method
+            <select name="palette">
+              <option value="1" selected>neuquant (Original, Integer)</option>
+              <option value="2">rgbquant</option>
+              <option value="3">wuquant</option>
+              <option value="4">neuquant (Floating Point)</option>
+            </select>
+          </label>
+          <label>
+            Palette-to-image method
+            <select name="image">
+              <option value="1" selected>Nearest (Simple)</option>
+              <option value="2">ErrorDiffusion: Array (Floyd-Steinberg)</option>
+              <option value="4">ErrorDiffusion: Array (Stucki)</option>
+              <option value="5">ErrorDiffusion: Array (Atkinson)</option>
+              <option value="6">ErrorDiffusion: Array (Jarvis)</option>
+              <option value="7">ErrorDiffusion: Array (Burkes)</option>
+              <option value="8">ErrorDiffusion: Array (Sierra)</option>
+              <option value="9">ErrorDiffusion: Array (TwoSierra)</option>
+              <option value="10">ErrorDiffusion: Array (SierraLite)</option>
+              <option value="3">
+                ErrorDiffusion: Array (False Floyd-Steinberg)
+              </option>
+              <option value="11">
+                ErrorDiffusion: Riemersma (Hilbert Curve)
+              </option>
+            </select>
+          </label>
+          <button type="submit">Update</button>
+        </form>
 
-            -moz-background-size:20px 20px;
-            background-size:20px 20px;
-            -webkit-background-size:20px 21px; /* override value for shitty webkit */
+        <h2>Images</h2>
+        <div id="image-list"></div>
+      </aside>
 
-            background-position:0 0, 10px 0, 10px -10px, 0px 10px;
-        }
+      <section>
+        <div role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="view-click">
+            Click to compare
+          </button>
+          <button role="tab" aria-selected="false" aria-controls="view-side">
+            Original vs quantized
+          </button>
+        </div>
+        <p id="status">Select an image.</p>
 
-    </style>
-</head>
-<body>
-</body>
+        <div id="view-click" class="view">
+          <figure>
+            <figcaption>Palette</figcaption>
+            <div class="palette"></div>
+          </figure>
+          <figure>
+            <figcaption>
+              Image (hold the mouse button to see the original)
+            </figcaption>
+            <div class="image compare"></div>
+          </figure>
+        </div>
+
+        <div id="view-side" class="view" hidden>
+          <figure>
+            <figcaption>Palette</figcaption>
+            <div class="palette"></div>
+          </figure>
+          <figure>
+            <figcaption>Original</figcaption>
+            <div class="image original"></div>
+          </figure>
+          <figure>
+            <figcaption>Quantized</figcaption>
+            <div class="image quantized"></div>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

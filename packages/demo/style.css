@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  color: #222;
+}
+header {
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+}
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+header p {
+  margin: 4px 0 0;
+  color: #555;
+}
+main {
+  display: flex;
+  align-items: flex-start;
+}
+aside {
+  flex: 0 0 340px;
+  padding: 16px 20px;
+  border-right: 1px solid #ddd;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
+section {
+  flex: 1;
+  padding: 16px 20px;
+  min-width: 0;
+}
+form label {
+  display: block;
+  margin-bottom: 10px;
+}
+form select {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+}
+h2 {
+  font-size: 15px;
+  margin: 20px 0 8px;
+}
+details {
+  margin-bottom: 8px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.thumbs button[aria-pressed='true'] {
+  border-color: #2a6ee8;
+}
+.thumbs img {
+  display: block;
+  height: 64px;
+}
+[role='tablist'] {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #ddd;
+}
+[role='tab'] {
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+[role='tab'][aria-selected='true'] {
+  background: #fff;
+  font-weight: 600;
+}
+#status {
+  color: #555;
+}
+.view {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.view[hidden] {
+  display: none;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figcaption {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.image canvas {
+  max-width: 100%;
+}
+.compare {
+  cursor: pointer;
+  user-select: none;
+}
+/* checkerboard behind images, to show transparency */
+canvas.checker {
+  background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 20px 20px;
+}

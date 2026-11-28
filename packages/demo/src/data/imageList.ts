@@ -1,4 +1,5 @@
-var imageList = {
+// Sample images, by folder under images/
+export const imageList: Record<string, string[]> = {
   alpha: [
     'children-745674_1920.png',
     'alpha.png',
@@ -61,28 +62,3 @@ var imageList = {
     'quantfrog_small.png',
   ],
 };
-
-var result = [];
-
-for (var folder in imageList) {
-  if (imageList.hasOwnProperty(folder)) {
-    var folderData = {
-      id: 'image-list-' + folder,
-      open: true,
-      value: folder,
-      data: [],
-    };
-
-    imageList[folder].forEach((file) => {
-      folderData.data.push({
-        file: file,
-        folder: folder,
-        id: 'image-list-' + folder + '-' + file,
-      });
-    });
-
-    result.push(folderData);
-  }
-}
-
-export var imageData = result;
