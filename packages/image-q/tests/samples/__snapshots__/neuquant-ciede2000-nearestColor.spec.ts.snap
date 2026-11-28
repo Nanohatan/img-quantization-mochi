@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`file: clegg.png, distance: CIEDE2000, paletteQuantizer: NeuQuant, imageQuantizer: NearestColor, colors: 64 1`] = `
 Uint8Array [

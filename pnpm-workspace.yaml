@@ -5,3 +5,6 @@ packages:
 allowBuilds:
   esbuild: true
   fsevents: true
+  # Pulled in by jest 30 for --watch mode only (not used here); prebuilt binaries
+  # come as optional dependencies, so its build-from-source script is not needed.
+  '@parcel/watcher': false

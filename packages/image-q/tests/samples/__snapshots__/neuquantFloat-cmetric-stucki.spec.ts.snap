@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`file: lena3.png, distance: CMetric, paletteQuantizer: NeuQuantFloat, imageQuantizer: ErrorDiffusionArray-Stucki, colors: 64 1`] = `
 Uint8Array [

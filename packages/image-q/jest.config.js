@@ -3,12 +3,16 @@ module.exports = {
     '<rootDir>/src',
     '<rootDir>/tests',
   ],
-  preset: 'ts-jest',
   testEnvironment: 'node',
-  globals: {
-    'ts-jest': {
-      tsconfig: './tsconfig.jest.json',
-    },
+  // ts-jest 29: options go in the transform entry (globals['ts-jest'] is deprecated)
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', { tsconfig: './tsconfig.jest.json' }],
+  },
+  // Keep the jest 27 snapshot format so the committed snapshots still match
+  // (jest 29 changed the defaults of escapeString and printBasicPrototype)
+  snapshotFormat: {
+    escapeString: true,
+    printBasicPrototype: true,
   },
   testRegex: '(test|spec)\\.(jsx?|tsx?)$',
   moduleFileExtensions: [

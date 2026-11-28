@@ -4,12 +4,12 @@
   "description": "image-quantization monorepository",
   "version": "0.0.0",
   "devDependencies": {
-    "@types/jest": "27.0.3",
+    "@types/jest": "30.0.0",
     "esbuild": "^0.14.10",
-    "jest": "^27.4.5",
+    "jest": "^30.5.2",
     "prettier": "^2.5.1",
     "shx": "^0.3.3",
-    "ts-jest": "^27.1.2",
+    "ts-jest": "^29.4.15",
     "typescript": "~5.9.0"
   },
   "scripts": {

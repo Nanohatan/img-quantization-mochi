@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`file: frymire.png, distance: EuclideanBT709NoAlpha, paletteQuantizer: RGBQuant, imageQuantizer: ErrorDiffusionArray-Burkes, colors: 32 1`] = `
 Uint8Array [
