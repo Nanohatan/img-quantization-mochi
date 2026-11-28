@@ -28,12 +28,11 @@
   },
   "scripts": {
     "build": "esbuild src/app.ts --outfile=dist/app.js --bundle --format=iife --sourcemap --platform=browser",
-    "start": "pnpm build && http-server ./ -c-1"
+    "start": "pnpm build && node serve.mjs"
   },
   "preferGlobal": false,
   "license": "MIT",
   "devDependencies": {
-    "http-server": "^13.0.1",
     "image-q": "workspace:*"
   }
 }
