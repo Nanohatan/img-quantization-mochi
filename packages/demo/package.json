@@ -5,7 +5,7 @@
   "version": "0.0.1",
   "description": "Image Quantization Library Demo",
   "contributors": [],
-  "homepage": "https://github.com/igor-bezkrovny/image-quantization",
+  "homepage": "https://github.com/Nanohatan/img-quantization-mochi",
   "keywords": [
     "image",
     "palette",
@@ -24,7 +24,7 @@
     "node": ">=0.9.0"
   },
   "bugs": {
-    "url": "https://github.com/igor-bezkrovny/image-quantization/issues"
+    "url": "https://github.com/Nanohatan/img-quantization-mochi/issues"
   },
   "scripts": {
     "build": "esbuild src/app.ts --outfile=dist/app.js --bundle --format=iife --sourcemap --platform=browser",

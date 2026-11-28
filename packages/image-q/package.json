@@ -4,7 +4,7 @@
   "description": "Image Quantization Library in **TypeScript** *(MIT Licensed)*",
   "license": "MIT",
   "contributors": [],
-  "homepage": "https://github.com/ibezkrovnyi/image-quantization/tree/main/packages/image-q",
+  "homepage": "https://github.com/Nanohatan/img-quantization-mochi/tree/main/packages/image-q",
   "main": "./dist/cjs/image-q.cjs",
   "module": "./dist/esm/image-q.mjs",
   "types": "./dist/types/src/index.d.ts",
@@ -44,10 +44,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ibezkrovnyi/image-quantization"
+    "url": "https://github.com/Nanohatan/img-quantization-mochi"
   },
   "bugs": {
-    "url": "https://github.com/ibezkrovnyi/image-quantization/issues"
+    "url": "https://github.com/Nanohatan/img-quantization-mochi/issues"
   },
   "devDependencies": {
     "@types/pngjs": "6.0.5",

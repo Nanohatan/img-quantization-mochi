@@ -17,13 +17,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ibezkrovnyi/image-quantization.git"
+    "url": "git+https://github.com/Nanohatan/img-quantization-mochi.git"
   },
   "keywords": [],
   "author": "Igor Bezkrovnyi",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ibezkrovnyi/image-quantization/issues"
+    "url": "https://github.com/Nanohatan/img-quantization-mochi/issues"
   },
-  "homepage": "https://github.com/ibezkrovnyi/image-quantization#readme"
+  "homepage": "https://github.com/Nanohatan/img-quantization-mochi#readme"
 }

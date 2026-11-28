@@ -1,9 +1,17 @@
 ## image-q
 
+> **This is a personal fork of [ibezkrovnyi/image-quantization](https://github.com/ibezkrovnyi/image-quantization) (`image-q`).**
+> I'm updating its tooling and dependencies to my own preferences
+> (current Node/pnpm/TypeScript, fewer dependencies). The quantization
+> algorithms are unchanged and covered by the original snapshot tests.
+>
+> - Not published to npm. `npm install image-q` installs the upstream package.
+> - All credit for the library goes to the original author. See [LICENSE](LICENSE).
+
 Complete Image Quantization Library in **TypeScript** _(MIT License)_
 
 [![Demo (outdated, use /packages/demo for up-to-date demo)](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://ibezkrovnyi.github.io/image-quantization-demo/)
-[![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/ibezkrovnyi/image-quantization/tree/main/packages/image-q)
+[![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/Nanohatan/img-quantization-mochi/tree/main/packages/image-q)
 [![NPM](https://badge.fury.io/js/image-q.svg)](https://www.npmjs.com/package/image-q)
 [![API)](https://img.shields.io/badge/API-Available-blue.svg)](http://ibezkrovnyi.github.io/image-quantization/)
 [![NPM License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
