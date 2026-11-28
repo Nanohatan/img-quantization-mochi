@@ -24,7 +24,7 @@ jobs:
           node-version: 26.13.1
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter image-q docs
+      - run: pnpm --filter image-q run build:docs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: packages/image-q/docs
