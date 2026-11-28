@@ -1,8 +1,7 @@
-import tap from 'tap';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
 
-const run = async () => {
+test('dynamic import', async () => {
   const iq = await import('image-q');
-  tap.not(iq.distance.Euclidean, undefined, 'dynamic import');
-};
-
-run();
+  assert.notEqual(iq.distance.Euclidean, undefined);
+});

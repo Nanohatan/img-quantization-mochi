@@ -1,6 +1,6 @@
 // Bundle the test entry the way a Vite app would consume image-q
 // (client-side resolution, so the `import` condition of image-q's exports is used),
-// then run the bundle with tap in Node.
+// then run the bundle with node:test in Node.
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -16,7 +16,8 @@ export default defineConfig({
       fileName: () => 'main.mjs',
     },
     rolldownOptions: {
-      external: ['tap'],
+      // Node built-ins used by the tests (node:test, node:assert) stay outside the bundle
+      external: [/^node:/],
     },
   },
 });

@@ -1,27 +1,22 @@
-import tap from 'tap';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
 
 const bugURL = 'https://github.com/ibezkrovnyi/image-quantization/issues/95';
 
-const success = async () => {
-  const message = `Make sure bug is fixed in workspace version of image-q (see ${bugURL} for details)`;
+test(`Make sure bug is fixed in workspace version of image-q (see ${bugURL} for details)`, async () => {
   const iq = await import('image-q');
   const distance = new iq.distance.Euclidean();
-  tap.not(distance._kR, undefined, message);
-  tap.not(distance._kG, undefined, message);
-  tap.not(distance._kB, undefined, message);
-  tap.not(distance._kA, undefined, message);
-};
+  assert.notEqual(distance._kR, undefined);
+  assert.notEqual(distance._kG, undefined);
+  assert.notEqual(distance._kB, undefined);
+  assert.notEqual(distance._kA, undefined);
+});
 
-const fail = async () => {
-  const message = `Reproduce bug in image-q@3.0.5 (see ${bugURL} for details)`;
-
+test(`Reproduce bug in image-q@3.0.5 (see ${bugURL} for details)`, async () => {
   const iq = await import('image-q-bad');
   const distance = new iq.distance.Euclidean();
-  tap.equal(distance._kR, undefined, message);
-  tap.equal(distance._kG, undefined, message);
-  tap.equal(distance._kB, undefined, message);
-  tap.equal(distance._kA, undefined, message);
-};
-
-success();
-fail();
+  assert.equal(distance._kR, undefined);
+  assert.equal(distance._kG, undefined);
+  assert.equal(distance._kB, undefined);
+  assert.equal(distance._kA, undefined);
+});

@@ -1,4 +1,7 @@
-import tap from 'tap';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
 import { distance } from 'image-q';
 
-tap.not(distance.Euclidean, undefined, 'static import of named export');
+test('static import of named export', () => {
+  assert.notEqual(distance.Euclidean, undefined);
+});

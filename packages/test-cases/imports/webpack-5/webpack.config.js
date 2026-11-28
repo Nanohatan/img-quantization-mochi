@@ -4,5 +4,4 @@ module.exports = {
   output: { libraryTarget: 'commonjs' },
   mode: 'development',
   devtool: false,
-  externals: ['tap'],
 };

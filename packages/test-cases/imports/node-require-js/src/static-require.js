@@ -1,4 +1,7 @@
-const tap = require('tap');
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const iq = require('image-q');
 
-tap.not(iq.distance.Euclidean, undefined, 'static require');
+test('static require', () => {
+  assert.notEqual(iq.distance.Euclidean, undefined);
+});
