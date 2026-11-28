@@ -10,17 +10,16 @@
 
 Complete Image Quantization Library in **TypeScript** _(MIT License)_
 
-[![Demo (outdated, use /packages/demo for up-to-date demo)](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://ibezkrovnyi.github.io/image-quantization-demo/)
 [![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/Nanohatan/img-quantization-mochi/tree/main/packages/image-q)
 [![NPM](https://badge.fury.io/js/image-q.svg)](https://www.npmjs.com/package/image-q)
-[![API)](https://img.shields.io/badge/API-Available-blue.svg)](http://ibezkrovnyi.github.io/image-quantization/)
+[![API)](https://img.shields.io/badge/API-Available-blue.svg)](https://nanohatan.github.io/img-quantization-mochi/)
 [![NPM License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![quantization](packages/image-q/quantization.png)
 
 ## Table of Contents
 
-- [<span style="color: red">API Documentation and Usage</span>](http://ibezkrovnyi.github.io/image-quantization/)
+- [<span style="color: red">API Documentation and Usage</span>](https://nanohatan.github.io/img-quantization-mochi/)
 - [Introduction](#introduction)
 - [Features](#features)
 - [Todo](#todo)
@@ -124,7 +123,7 @@ var iq = require('image-q');
 
 ## How to use
 
-Please refer to [API Documentation and Usage](http://ibezkrovnyi.github.io/image-quantization/)
+Please refer to [API Documentation and Usage](https://nanohatan.github.io/img-quantization-mochi/)
 
 ## Breaking changes
 

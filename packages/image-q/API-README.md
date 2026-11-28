@@ -1,3 +1,12 @@
+> **This is a personal fork of [ibezkrovnyi/image-quantization](https://github.com/ibezkrovnyi/image-quantization) (`image-q`).**
+> I'm updating its tooling and dependencies to my own preferences
+> (current Node/pnpm/TypeScript, fewer dependencies). The quantization
+> algorithms are unchanged and covered by the original snapshot tests.
+>
+> - Source: [Nanohatan/img-quantization-mochi](https://github.com/Nanohatan/img-quantization-mochi)
+> - Not published to npm. `npm install image-q` installs the upstream package.
+> - All credit for the library goes to the original author. See [LICENSE](https://github.com/Nanohatan/img-quantization-mochi/blob/main/LICENSE).
+
 Image Color Number Reduction with alpha support using RGBQuant/NeuQuant/Xiaolin Wu's algorithms and Euclidean/Manhattan/CIEDE2000 color distance formulas in TypeScript
 
 # Table of Contents
