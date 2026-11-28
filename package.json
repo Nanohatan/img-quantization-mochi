@@ -7,13 +7,14 @@
     "@types/jest": "30.0.0",
     "esbuild": "^0.28.2",
     "jest": "^30.5.2",
-    "prettier": "^2.5.1",
+    "prettier": "^3.10.1",
     "shx": "^0.3.3",
     "ts-jest": "^29.4.15",
     "typescript": "~6.0.0"
   },
   "scripts": {
-    "format": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --write --ignore-path .gitignore"
+    "format": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --write",
+    "format:check": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --check"
   },
   "repository": {
     "type": "git",
