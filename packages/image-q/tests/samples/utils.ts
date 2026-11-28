@@ -11,21 +11,27 @@ export function getFiles() {
     .filter((file) => {
       return /\.png$/.test(file);
     })
-    .reduce((prev, file) => {
-      const decoded = decodePng(path.join(dir, file));
-      prev[file] = {
-        decoded,
-        pointContainer: iq.utils.PointContainer.fromBuffer(
-          decoded.data,
-          decoded.width,
-          decoded.height,
-        ),
-      };
-      return prev;
-    }, {} as Record<string, {
-      decoded: PNG,
-      pointContainer: PointContainer,
-    }>);
+    .reduce(
+      (prev, file) => {
+        const decoded = decodePng(path.join(dir, file));
+        prev[file] = {
+          decoded,
+          pointContainer: iq.utils.PointContainer.fromBuffer(
+            decoded.data,
+            decoded.width,
+            decoded.height,
+          ),
+        };
+        return prev;
+      },
+      {} as Record<
+        string,
+        {
+          decoded: PNG;
+          pointContainer: PointContainer;
+        }
+      >,
+    );
 }
 
 export const getFile = (file: string) => {

@@ -117,10 +117,7 @@ export type ColorDistanceFormula =
 
 ```ts
 export type PaletteQuantization =
-  | 'neuquant'
-  | 'neuquant-float'
-  | 'rgbquant'
-  | 'wuquant';
+  'neuquant' | 'neuquant-float' | 'rgbquant' | 'wuquant';
 ```
 
 ```ts
@@ -167,19 +164,19 @@ const pointContainer = PointContainer.fromHTMLCanvasElement(canvas);
 
 ## Color Distance
 
-| API                       | Description                                                                                        | Originally used by |
+| API | Description | Originally used by |
 | ------------------------- | :------------------------------------------------------------------------------------------------- | ------------------ | --- |
-| [[Euclidean]]             | 1/1/1/1 coefficients                                                                               | WuQuant            |
-| [[EuclideanBT709]]        | BT.709 sRGB coefficients                                                                           |                    |
-| [[Manhattan]]             | 1/1/1/1 coefficients                                                                               | NeuQuant           |
-| [[ManhattanBT709]]        | BT.709 sRGB coefficients                                                                           |                    |
-| [[CIEDE2000]]             | CIEDE2000 (very slow)                                                                              |                    |
-| [[CIE94Textiles]]         | CIE94 implementation for textiles                                                                  |                    |
-| [[CIE94GraphicArts]]      | CIE94 implementation for graphic arts                                                              |                    |
-| [[CMetric]]               | [see](http://www.compuphase.com/cmetric.htm)                                                       |                    |
-| [[PNGQuant]]              | used in PNGQuant tools                                                                             |                    |
-| [[EuclideanBT709NoAlpha]] | BT.709 sRGB coefficients                                                                           | RGBQuant           |
-| [[ManhattanNommyde]]      | [discussion](https://github.com/igor-bezkrovny/image-quantization/issues/4#issuecomment-234527620) |                    |     |
+| [[Euclidean]] | 1/1/1/1 coefficients | WuQuant |
+| [[EuclideanBT709]] | BT.709 sRGB coefficients | |
+| [[Manhattan]] | 1/1/1/1 coefficients | NeuQuant |
+| [[ManhattanBT709]] | BT.709 sRGB coefficients | |
+| [[CIEDE2000]] | CIEDE2000 (very slow) | |
+| [[CIE94Textiles]] | CIE94 implementation for textiles | |
+| [[CIE94GraphicArts]] | CIE94 implementation for graphic arts | |
+| [[CMetric]] | [see](http://www.compuphase.com/cmetric.htm) | |
+| [[PNGQuant]] | used in PNGQuant tools | |
+| [[EuclideanBT709NoAlpha]] | BT.709 sRGB coefficients | RGBQuant |
+| [[ManhattanNommyde]] | [discussion](https://github.com/igor-bezkrovny/image-quantization/issues/4#issuecomment-234527620) | | |
 
 Usage:
 

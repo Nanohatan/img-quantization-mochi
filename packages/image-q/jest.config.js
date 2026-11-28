@@ -1,8 +1,5 @@
 module.exports = {
-  roots: [
-    '<rootDir>/src',
-    '<rootDir>/tests',
-  ],
+  roots: ['<rootDir>/src', '<rootDir>/tests'],
   testEnvironment: 'node',
   // ts-jest 29: options go in the transform entry (globals['ts-jest'] is deprecated)
   transform: {
@@ -15,23 +12,10 @@ module.exports = {
     printBasicPrototype: true,
   },
   testRegex: '(test|spec)\\.(jsx?|tsx?)$',
-  moduleFileExtensions: [
-    'js',
-    'json',
-    'jsx',
-    'node',
-    'ts',
-    'tsx',
-  ],
+  moduleFileExtensions: ['js', 'json', 'jsx', 'node', 'ts', 'tsx'],
   collectCoverage: true,
   coverageDirectory: '<rootDir>/reports/jest',
-  coverageReporters: [
-    'lcov',
-    'text-summary',
-    'html',
-  ],
-  collectCoverageFrom: [
-    'src/**/*.{ts,tsx}',
-  ],
-  cacheDirectory: '<rootDir>/node_modules/.cache/jest'
-}
+  coverageReporters: ['lcov', 'text-summary', 'html'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}'],
+  cacheDirectory: '<rootDir>/node_modules/.cache/jest',
+};

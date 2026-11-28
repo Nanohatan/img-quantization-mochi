@@ -75,7 +75,8 @@ function deepRound(obj: Record<string, number>, digitsAfterPoint: number) {
   const multiplier = Math.pow(10, digitsAfterPoint);
   const rounded: Record<string, number> = {};
   Object.keys(obj).forEach((propertyName) => {
-    rounded[propertyName] = Math.round(obj[propertyName] * multiplier) / multiplier;
+    rounded[propertyName] =
+      Math.round(obj[propertyName] * multiplier) / multiplier;
   });
   return rounded;
 }

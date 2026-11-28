@@ -11,8 +11,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-"devDependencies": {
-  "@types/node": "^26.6.10",
-  "image-q": "workspace:*"
-}
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "image-q": "workspace:*"
+  }
 }

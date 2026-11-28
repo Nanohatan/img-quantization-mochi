@@ -248,7 +248,7 @@ export class NeuQuant extends AbstractPaletteQuantizer {
     }
 
     const tracker = new ProgressTracker(pointsToSample, 99);
-    for (let i = 0, pointIndex = 0; i < pointsToSample; ) {
+    for (let i = 0, pointIndex = 0; i < pointsToSample;) {
       if (tracker.shouldNotify(i)) {
         yield {
           progress: tracker.progress,

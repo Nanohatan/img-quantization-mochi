@@ -13,5 +13,8 @@ const input = utils.PointContainer.fromUint8Array(rgba, width, height);
 const palette = buildPaletteSync([input], { colors: 4 });
 const output = applyPaletteSync(input, palette).toUint8Array();
 
-tap.ok(palette.getPointContainer().getPointArray().length <= 4, 'palette has at most 4 colors');
+tap.ok(
+  palette.getPointContainer().getPointArray().length <= 4,
+  'palette has at most 4 colors',
+);
 tap.equal(output.length, rgba.length, 'output has the same size as the input');

@@ -13,7 +13,7 @@ import { Y } from '../constants/bt709';
  */
 export abstract class AbstractManhattan extends AbstractDistanceCalculator {
   declare protected _kR: number;
-  declare  protected _kG: number;
+  declare protected _kG: number;
   declare protected _kB: number;
   declare protected _kA: number;
 

@@ -16,8 +16,8 @@ const setImmediateImpl =
   typeof setImmediate === 'function'
     ? setImmediate
     : typeof process !== 'undefined' && typeof process?.nextTick === 'function'
-    ? (callback: () => void) => process.nextTick(callback)
-    : (callback: () => void) => setTimeout(callback, 0);
+      ? (callback: () => void) => process.nextTick(callback)
+      : (callback: () => void) => setTimeout(callback, 0);
 
 export type ColorDistanceFormula =
   | 'cie94-textiles'
@@ -33,10 +33,7 @@ export type ColorDistanceFormula =
   | 'pngquant';
 
 export type PaletteQuantization =
-  | 'neuquant'
-  | 'neuquant-float'
-  | 'rgbquant'
-  | 'wuquant';
+  'neuquant' | 'neuquant-float' | 'rgbquant' | 'wuquant';
 
 export type ImageQuantization =
   | 'nearest'
