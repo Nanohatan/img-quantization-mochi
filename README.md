@@ -11,12 +11,12 @@
 
 Complete Image Quantization Library in **TypeScript** _(MIT License)_
 
-[![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/Nanohatan/img-quantization-mochi/tree/main/packages/image-q)
+[![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/Nanohatan/img-quantization-mochi)
 [![NPM](https://badge.fury.io/js/image-q.svg)](https://www.npmjs.com/package/image-q)
 [![API)](https://img.shields.io/badge/API-Available-blue.svg)](https://nanohatan.github.io/img-quantization-mochi/)
 [![NPM License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![quantization](packages/image-q/quantization.png)
+![quantization](quantization.png)
 
 ## Table of Contents
 

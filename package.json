@@ -1,29 +1,69 @@
 {
-  "private": true,
-  "name": "image-quantization-monorepo",
-  "description": "image-quantization monorepository",
-  "version": "0.0.0",
-  "devDependencies": {
-    "@types/jest": "30.0.0",
-    "esbuild": "^0.28.2",
-    "jest": "^30.5.2",
-    "prettier": "^3.10.1",
-    "ts-jest": "^29.4.15",
-    "typescript": "~6.0.0"
+  "name": "image-q",
+  "version": "4.0.0",
+  "description": "Image Quantization Library in **TypeScript** *(MIT Licensed)*",
+  "license": "MIT",
+  "author": "Igor Bezkrovnyi",
+  "contributors": [],
+  "homepage": "https://github.com/Nanohatan/img-quantization-mochi#readme",
+  "main": "./dist/cjs/image-q.cjs",
+  "module": "./dist/esm/image-q.mjs",
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    "types": "./dist/types/src/index.d.ts",
+    "import": "./dist/esm/image-q.mjs",
+    "require": "./dist/cjs/image-q.cjs",
+    "default": "./dist/esm/image-q.mjs"
   },
   "scripts": {
+    "clean": "node -e \"require('fs').rmSync('./node_modules/.cache', { recursive: true, force: true })\"",
+    "build": "pnpm compile:types && pnpm compile:esm && pnpm compile:cjs",
+    "test": "jest",
+    "build:docs": "node -e \"require('fs').rmSync('./docs', { recursive: true, force: true })\" && typedoc",
+    "compile:types": "tsc -p tsconfig.compile.json",
+    "compile:esm": "esbuild src/index.ts --outfile=dist/esm/image-q.mjs --tsconfig=tsconfig.compile.json --format=esm --platform=neutral --sourcemap --target=es2020,chrome58,node12 --bundle",
+    "compile:cjs": "esbuild src/index.ts --outfile=dist/cjs/image-q.cjs --tsconfig=tsconfig.compile.json --format=cjs --platform=node --sourcemap --target=es2020,chrome58,node12 --bundle",
     "format": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --write",
     "format:check": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --check"
   },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "preferGlobal": false,
+  "keywords": [
+    "image",
+    "palette",
+    "quantization",
+    "quantizer",
+    "color",
+    "neuquant",
+    "rgbquant",
+    "xiaolin wu",
+    "cie94 distance",
+    "ciede2000",
+    "dithering",
+    "floyd-steinberg"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Nanohatan/img-quantization-mochi.git"
   },
-  "keywords": [],
-  "author": "Igor Bezkrovnyi",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Nanohatan/img-quantization-mochi/issues"
   },
-  "homepage": "https://github.com/Nanohatan/img-quantization-mochi#readme"
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/pngjs": "6.0.5",
+    "esbuild": "^0.28.2",
+    "jest": "^30.5.2",
+    "pngjs": "7.0.0",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "typedoc": "0.28.20",
+    "typescript": "~6.0.0"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.10"
+  }
 }

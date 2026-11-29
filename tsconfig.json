@@ -1,7 +1,9 @@
 {
-  "files": [],
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "composite": true
+    "outDir": "dist",
+    "types": ["node", "jest"],
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/tsconfig.tsbuildinfo"
   },
-  "references": [{ "path": "./packages/image-q/tsconfig.json" }]
+  "include": ["src", "tests"]
 }

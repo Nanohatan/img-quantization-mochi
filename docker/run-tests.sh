@@ -15,12 +15,12 @@ step() {
 $name: $( [ $code -eq 0 ] && echo PASS || echo "FAIL (exit $code)" )"
 }
 
-echo "node $(node -v) / pnpm $(pnpm -v) / jest $(pnpm --filter image-q exec jest --version) / $(pnpm --filter image-q exec tsc --version) / esbuild $(pnpm --filter image-q exec esbuild --version)"
+echo "node $(node -v) / pnpm $(pnpm -v) / jest $(pnpm exec jest --version) / $(pnpm exec tsc --version) / esbuild $(pnpm exec esbuild --version)"
 
-step "1 jest (image-q)" pnpm --filter image-q exec jest --ci --coverageReporters=text --coverageReporters=text-summary
+step "1 jest (image-q)" pnpm exec jest --ci --coverageReporters=text --coverageReporters=text-summary
 step "2 build (all)" pnpm -r --no-bail build
 step "3 test-cases" pnpm --filter test-cases test
-step "4 docs (typedoc)" pnpm --filter image-q exec typedoc --out /tmp/iq-docs
+step "4 docs (typedoc)" pnpm exec typedoc --out /tmp/iq-docs
 
 echo; echo "==== summary$RESULTS"
 case "$RESULTS" in *FAIL*) exit 1;; esac

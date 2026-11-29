@@ -2,7 +2,7 @@ import { runTest } from './utils';
 import * as iq from '../../src';
 
 const colors = 64;
-const file = 'lena3.png';
+const file = 'frymire.png';
 const distance = new iq.distance.CIE94GraphicArts();
 const palette = new iq.palette.NeuQuant(distance, colors);
 const image = new iq.image.ErrorDiffusionArray(

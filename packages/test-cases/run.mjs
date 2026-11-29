@@ -3,7 +3,7 @@
 //   1. from Node directly (ESM `import` and CJS `require`)
 //   2. from an app bundled with Vite
 //   3. from an app bundled with webpack
-// image-q must be built first (`pnpm --filter image-q build`).
+// image-q (the repo root package) must be built first (`pnpm build` at the root).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,14 +11,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const run = (cmd, args) => {
+const repoRoot = join(here, '..', '..');
+const run = (cmd, args, cwd = here) => {
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
-  execFileSync(cmd, args, { cwd: here, stdio: 'inherit' });
+  execFileSync(cmd, args, { cwd, stdio: 'inherit' });
 };
 
 const packDir = mkdtempSync(join(tmpdir(), 'image-q-pack-'));
 try {
-  run('pnpm', ['--filter', 'image-q', 'pack', '--pack-destination', packDir]);
+  run('pnpm', ['pack', '--pack-destination', packDir], repoRoot);
   const tarball = readdirSync(packDir).find((f) => f.endsWith('.tgz'));
   const target = join(here, 'node_modules', 'image-q');
   rmSync(target, { recursive: true, force: true });

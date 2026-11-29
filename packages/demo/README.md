@@ -8,6 +8,6 @@ Published at https://nanohatan.github.io/img-quantization-mochi/demo/ (by `.gith
 Run locally (image-q must be built first, the demo bundles it):
 
 ```
-pnpm --filter image-q build
+pnpm build                         # at the repo root
 pnpm --filter image-q-demo start   # http://localhost:8080
 ```

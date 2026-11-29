@@ -25,13 +25,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # API docs at /, demo at /demo/
-      - run: pnpm --filter image-q run build:docs
-      - run: pnpm --filter image-q build
+      - run: pnpm run build:docs
+      - run: pnpm build
       - run: pnpm --filter image-q-demo build
       - name: Assemble site
         run: |
           mkdir -p site/demo/dist
-          cp -R packages/image-q/docs/. site/
+          cp -R docs/. site/
           cp -R packages/demo/index.html packages/demo/style.css packages/demo/images site/demo/
           cp packages/demo/dist/app.js site/demo/dist/
       - uses: actions/upload-pages-artifact@v5
