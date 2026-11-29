@@ -15,7 +15,7 @@ const $ = <T extends Element>(
 
 let selectedImage: HTMLImageElement | null = null;
 
-function addGroup(name: string, sources: string[]) {
+function addGroup(name: string, sources: string[], first = false) {
   const details = document.createElement('details');
   details.open = true;
   const summary = document.createElement('summary');
@@ -23,7 +23,8 @@ function addGroup(name: string, sources: string[]) {
   const thumbs = document.createElement('div');
   thumbs.className = 'thumbs';
   details.append(summary, thumbs);
-  $('#image-list').append(details);
+  if (first) $('#image-list').prepend(details);
+  else $('#image-list').append(details);
   sources.forEach((src) => addThumb(thumbs, src));
   return thumbs;
 }
@@ -146,21 +147,31 @@ function setupTabs() {
   );
 }
 
-function setupDrop() {
-  let dropped: HTMLElement | null = null;
+// The user's own images (file picker or drag and drop), read in the browser
+let ownImages: HTMLElement | null = null;
+function addFiles(files: Iterable<File>) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    const reader = new FileReader();
+    reader.onload = () => {
+      ownImages ??= addGroup('your images', [], true);
+      const button = addThumb(ownImages, reader.result as string);
+      button.click();
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function setupOwnImages() {
+  const input = $<HTMLInputElement>('#file-input');
+  input.addEventListener('change', () => {
+    addFiles(Array.from(input.files ?? []));
+    input.value = ''; // allow picking the same file again
+  });
   document.body.addEventListener('dragover', (event) => event.preventDefault());
   document.body.addEventListener('drop', (event) => {
     event.preventDefault();
-    for (const file of Array.from(event.dataTransfer?.files ?? [])) {
-      if (!file.type.startsWith('image/')) continue;
-      const reader = new FileReader();
-      reader.onload = () => {
-        dropped ??= addGroup('dropped', []);
-        const button = addThumb(dropped, reader.result as string);
-        button.click();
-      };
-      reader.readAsDataURL(file);
-    }
+    addFiles(Array.from(event.dataTransfer?.files ?? []));
   });
 }
 
@@ -175,4 +186,4 @@ $<HTMLFormElement>('#options').addEventListener('submit', (event) => {
   update();
 });
 setupTabs();
-setupDrop();
+setupOwnImages();

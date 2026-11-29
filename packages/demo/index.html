@@ -11,9 +11,9 @@
     <header>
       <h1>img-quantization-mochi demo</h1>
       <p>
-        Pick an image (or drop your own anywhere on the page), choose the
-        options, and compare the result. Quantization runs in your browser. Fork
-        of
+        Pick a sample image or use your own, choose the options, and compare the
+        result. Images and quantization stay in your browser (nothing is
+        uploaded). Fork of
         <a href="https://github.com/ibezkrovnyi/image-quantization"
           >ibezkrovnyi/image-quantization</a
         >
@@ -91,6 +91,10 @@
         </form>
 
         <h2>Images</h2>
+        <label class="file-picker">
+          Use your own image (or drop it anywhere on the page)
+          <input id="file-input" type="file" accept="image/*" multiple />
+        </label>
         <div id="image-list"></div>
       </aside>
 
