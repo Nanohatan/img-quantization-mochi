@@ -2,7 +2,7 @@
   "entryPoints": ["src/index.ts"],
   "out": "./docs",
   "theme": "default",
-  "tsconfig": "tsconfig.compile.json",
+  "tsconfig": "tsconfig.json",
   "exclude": ["**/*.spec.ts"],
 
   "excludePrivate": true,

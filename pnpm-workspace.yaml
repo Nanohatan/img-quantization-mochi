@@ -1,5 +1,12 @@
 packages:
   - 'packages/**'
+# pnpm 11+ reads only auth/registry settings from .npmrc; the rest lives here.
+# Include the root package (image-q) in recursive runs such as `pnpm -r build`,
+# so it is built before the demo and examples that depend on it.
+includeWorkspaceRoot: true
+reporter: append-only
+aggregateOutput: true
+workspaceConcurrency: 6
 # Dependencies allowed to run install scripts (pnpm 10.26+ asks otherwise).
 # esbuild: fetches/validates its native binary; fsevents: macOS file watcher (optional).
 allowBuilds:

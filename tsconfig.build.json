@@ -1,0 +1,13 @@
+{
+  // Emit the published type declarations only (JS is built by esbuild).
+  // src only, so tests do not end up in dist/types. rootDir "." keeps the
+  // layout dist/types/src/... that package.json "types" points to.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "declarationDir": "dist/types",
+    "emitDeclarationOnly": true,
+    "types": ["node"]
+  },
+  "include": ["src"]
+}

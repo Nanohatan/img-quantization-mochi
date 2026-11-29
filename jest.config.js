@@ -3,7 +3,11 @@ module.exports = {
   testEnvironment: 'node',
   // ts-jest 29: options go in the transform entry (globals['ts-jest'] is deprecated)
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', { tsconfig: './tsconfig.jest.json' }],
+    // tsconfig.json plus what jest needs (ts-jest merges these over the file)
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      { tsconfig: { module: 'commonjs', target: 'es2020' } },
+    ],
   },
   // Keep the jest 27 snapshot format so the committed snapshots still match
   // (jest 29 changed the defaults of escapeString and printBasicPrototype)

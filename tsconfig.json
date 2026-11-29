@@ -1,9 +1,30 @@
 {
-  "extends": "./tsconfig.base.json",
+  // Shared settings, used by the editor, jest (via ts-jest) and typedoc.
+  // tsconfig.build.json extends this to emit the .d.ts files; demo and
+  // usage-examples extend it with their own include/types.
   "compilerOptions": {
-    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "inlineSources": true,
+
+    "module": "esnext",
+    "target": "esnext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+
+    "lib": ["dom", "esnext"],
     "types": ["node", "jest"],
-    "tsBuildInfoFile": "./node_modules/.cache/tsc/tsconfig.tsbuildinfo"
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noErrorTruncation": true,
+    "preserveConstEnums": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "pretty": true
   },
   "include": ["src", "tests"]
 }
