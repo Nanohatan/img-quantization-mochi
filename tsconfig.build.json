@@ -7,7 +7,7 @@
     "rootDir": ".",
     "declarationDir": "dist/types",
     "emitDeclarationOnly": true,
-    "types": ["node"]
+    "types": []
   },
   "include": ["src"]
 }

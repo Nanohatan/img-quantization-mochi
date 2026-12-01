@@ -12,12 +12,37 @@ import { AbstractDistanceCalculator } from './distance/distanceCalculator';
 import { PointContainer } from './utils/pointContainer';
 import { Palette } from './utils/palette';
 
-const setImmediateImpl =
-  typeof setImmediate === 'function'
-    ? setImmediate
-    : typeof process !== 'undefined' && typeof process?.nextTick === 'function'
-      ? (callback: () => void) => process.nextTick(callback)
-      : (callback: () => void) => setTimeout(callback, 0);
+/**
+ * Runs each step of the async API on a later turn of the event loop, so the page
+ * can render (and other work can run) between steps.
+ * MessageChannel exists in every browser and in Node.js 15+, and unlike
+ * setTimeout(0) it is not clamped to 4 ms by browsers (each call takes ~100 steps).
+ * An open port keeps a Node.js process alive, so `close()` must be called when done.
+ */
+function createStepScheduler() {
+  if (typeof MessageChannel !== 'function') {
+    return {
+      schedule: (callback: () => void) => {
+        setTimeout(callback, 0);
+      },
+      close: () => {},
+    };
+  }
+  const channel = new MessageChannel();
+  let pending: (() => void) | undefined;
+  channel.port1.onmessage = () => {
+    const callback = pending;
+    pending = undefined;
+    callback?.();
+  };
+  return {
+    schedule: (callback: () => void) => {
+      pending = callback;
+      channel.port2.postMessage(null);
+    },
+    close: () => channel.port1.close(),
+  };
+}
 
 export type ColorDistanceFormula =
   | 'cie94-textiles'
@@ -103,21 +128,24 @@ export async function buildPalette(
 
     let palette: Palette;
     const iterator = paletteQuantizer.quantize();
+    const scheduler = createStepScheduler();
     const next = () => {
       try {
         const result = iterator.next();
         if (result.done) {
+          scheduler.close();
           resolve(palette);
         } else {
           if (result.value.palette) palette = result.value.palette;
           if (onProgress) onProgress(result.value.progress);
-          setImmediateImpl(next);
+          scheduler.schedule(next);
         }
       } catch (error) {
+        scheduler.close();
         reject(error);
       }
     };
-    setImmediateImpl(next);
+    scheduler.schedule(next);
   });
 }
 
@@ -154,23 +182,26 @@ export async function applyPalette(
 
     let outPointContainer: PointContainer;
     const iterator = imageQuantizer.quantize(image, palette);
+    const scheduler = createStepScheduler();
     const next = () => {
       try {
         const result = iterator.next();
         if (result.done) {
+          scheduler.close();
           resolve(outPointContainer);
         } else {
           if (result.value.pointContainer) {
             outPointContainer = result.value.pointContainer;
           }
           if (onProgress) onProgress(result.value.progress);
-          setImmediateImpl(next);
+          scheduler.schedule(next);
         }
       } catch (error) {
+        scheduler.close();
         reject(error);
       }
     };
-    setImmediateImpl(next);
+    scheduler.schedule(next);
   });
 }
 
