@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
+    "@types/node": "^26.6.10",
     "@types/pngjs": "6.0.5",
     "esbuild": "^0.28.2",
     "jest": "^30.5.2",
@@ -62,8 +63,5 @@
     "ts-jest": "^29.4.15",
     "typedoc": "0.28.20",
     "typescript": "~6.0.0"
-  },
-  "dependencies": {
-    "@types/node": "^26.6.10"
   }
 }

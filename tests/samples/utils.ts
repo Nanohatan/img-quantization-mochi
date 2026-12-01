@@ -16,7 +16,7 @@ export function getFiles() {
         const decoded = decodePng(path.join(dir, file));
         prev[file] = {
           decoded,
-          pointContainer: iq.utils.PointContainer.fromBuffer(
+          pointContainer: iq.utils.PointContainer.fromUint8Array(
             decoded.data,
             decoded.width,
             decoded.height,
@@ -39,7 +39,7 @@ export const getFile = (file: string) => {
   const decoded = decodePng(path.join(dir, file));
   return {
     decoded,
-    pointContainer: iq.utils.PointContainer.fromBuffer(
+    pointContainer: iq.utils.PointContainer.fromUint8Array(
       decoded.data,
       decoded.width,
       decoded.height,

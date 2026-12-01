@@ -162,7 +162,6 @@ export type ImageQuantization =
 | [[PointContainer.fromImageData]]         | [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)                |                         |
 | [[PointContainer.fromUint8Array]]        | [Uint8Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)   |                         |
 | [[PointContainer.fromUint32Array]]       | [Uint32Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) |                         |
-| [[PointContainer.fromBuffer]]            | [Buffer (Node.js)](https://nodejs.org/api/buffer.html)                                                   |                         |
 
 Usage:
 

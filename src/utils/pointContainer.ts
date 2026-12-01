@@ -116,7 +116,18 @@ export class PointContainer {
         uint8Array = new Uint8Array(uint8Array);
     }
 
-    const uint32Array = new Uint32Array((uint8Array as Uint8Array).buffer);
+    // Read only the bytes this view covers: a view (subarray, or a Node.js Buffer
+    // from a shared pool) can start at an offset into a larger ArrayBuffer.
+    // Uint32Array needs a 4-byte aligned offset, so copy unaligned views first.
+    let bytes = uint8Array as Uint8Array | Uint8ClampedArray;
+    if (bytes.byteOffset % Uint32Array.BYTES_PER_ELEMENT !== 0) {
+      bytes = bytes.slice();
+    }
+    const uint32Array = new Uint32Array(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.byteLength / Uint32Array.BYTES_PER_ELEMENT,
+    );
     return PointContainer.fromUint32Array(uint32Array, width, height);
   }
 
@@ -135,14 +146,5 @@ export class PointContainer {
     }
 
     return container;
-  }
-
-  static fromBuffer(buffer: Buffer, width: number, height: number) {
-    const uint32Array = new Uint32Array(
-      buffer.buffer,
-      buffer.byteOffset,
-      buffer.byteLength / Uint32Array.BYTES_PER_ELEMENT,
-    );
-    return PointContainer.fromUint32Array(uint32Array, width, height);
   }
 }
