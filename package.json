@@ -1,6 +1,6 @@
 {
   "name": "image-q",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Image Quantization Library in **TypeScript** *(MIT Licensed)*",
   "license": "MIT",
   "author": "Igor Bezkrovnyi",
