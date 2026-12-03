@@ -24,13 +24,13 @@
  *
  * riemersma.ts - part of Image Quantization Library
  */
-import { AbstractImageQuantizer } from './imageQuantizer';
-import { hilbertCurve } from './spaceFillingCurves/hilbertCurve';
-import { AbstractDistanceCalculator } from '../distance/distanceCalculator';
-import { PointContainer } from '../utils/pointContainer';
-import { Palette } from '../utils/palette';
-import { Point } from '../utils/point';
-import { inRange0to255Rounded } from '../utils/arithmetic';
+import { AbstractImageQuantizer } from './imageQuantizer.js';
+import { hilbertCurve } from './spaceFillingCurves/hilbertCurve.js';
+import { AbstractDistanceCalculator } from '../distance/distanceCalculator.js';
+import { PointContainer } from '../utils/pointContainer.js';
+import { Palette } from '../utils/palette.js';
+import { Point } from '../utils/point.js';
+import { inRange0to255Rounded } from '../utils/arithmetic.js';
 
 export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
   private _distance: AbstractDistanceCalculator;

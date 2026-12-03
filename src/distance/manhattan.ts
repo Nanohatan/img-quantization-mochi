@@ -5,8 +5,8 @@
  *
  * manhattanNeuQuant.ts - part of Image Quantization Library
  */
-import { AbstractDistanceCalculator } from './distanceCalculator';
-import { Y } from '../constants/bt709';
+import { AbstractDistanceCalculator } from './distanceCalculator.js';
+import { Y } from '../constants/bt709.js';
 
 /**
  * Manhattan distance (NeuQuant modification) - w/o sRGB coefficients

@@ -17,9 +17,6 @@ importers:
       '@types/pngjs':
         specifier: 6.0.5
         version: 6.0.5
-      esbuild:
-        specifier: ^0.28.2
-        version: 0.28.2
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@26.6.10)(supports-color@8.1.1)
@@ -41,6 +38,9 @@ importers:
 
   packages/demo:
     devDependencies:
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       image-q:
         specifier: workspace:*
         version: link:../..

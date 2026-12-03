@@ -5,10 +5,10 @@
  *
  * iq.ts - Image Quantization Library
  */
-export { AbstractPaletteQuantizer } from './paletteQuantizer';
-export { NeuQuant } from './neuquant/neuquant';
-export { NeuQuantFloat } from './neuquant/neuquantFloat';
-export { RGBQuant } from './rgbquant/rgbquant';
-export { ColorHistogram } from './rgbquant/colorHistogram';
-export { WuQuant, WuColorCube } from './wu/wuQuant';
-export { PaletteQuantizerYieldValue } from './paletteQuantizerYieldValue';
+export { AbstractPaletteQuantizer } from './paletteQuantizer.js';
+export { NeuQuant } from './neuquant/neuquant.js';
+export { NeuQuantFloat } from './neuquant/neuquantFloat.js';
+export { RGBQuant } from './rgbquant/rgbquant.js';
+export { ColorHistogram } from './rgbquant/colorHistogram.js';
+export { WuQuant, WuColorCube } from './wu/wuQuant.js';
+export { PaletteQuantizerYieldValue } from './paletteQuantizerYieldValue.js';

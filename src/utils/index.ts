@@ -5,12 +5,12 @@
  *
  * iq.ts - Image Quantization Library
  */
-import * as arithmetic from './arithmetic';
-import { HueStatistics } from './hueStatistics';
-import { Palette } from './palette';
-import { Point } from './point';
-import { PointContainer } from './pointContainer';
-import { ProgressTracker } from './progressTracker';
+import * as arithmetic from './arithmetic.js';
+import { HueStatistics } from './hueStatistics.js';
+import { Palette } from './palette.js';
+import { Point } from './point.js';
+import { PointContainer } from './pointContainer.js';
+import { ProgressTracker } from './progressTracker.js';
 
 export {
   Point,

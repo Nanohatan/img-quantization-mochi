@@ -5,12 +5,12 @@
  *
  * helper.ts - part of Image Quantization Library
  */
-import * as distance from './distance';
-import * as image from './image';
-import * as palette from './palette';
-import { AbstractDistanceCalculator } from './distance/distanceCalculator';
-import { PointContainer } from './utils/pointContainer';
-import { Palette } from './utils/palette';
+import * as distance from './distance/index.js';
+import * as image from './image/index.js';
+import * as palette from './palette/index.js';
+import { AbstractDistanceCalculator } from './distance/distanceCalculator.js';
+import { PointContainer } from './utils/pointContainer.js';
+import { Palette } from './utils/palette.js';
 
 /**
  * Runs each step of the async API on a later turn of the event loop, so the page

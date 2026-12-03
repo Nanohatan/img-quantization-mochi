@@ -33,6 +33,7 @@
   "preferGlobal": false,
   "license": "MIT",
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "image-q": "workspace:*"
   }
 }

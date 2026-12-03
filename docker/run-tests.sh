@@ -15,7 +15,7 @@ step() {
 $name: $( [ $code -eq 0 ] && echo PASS || echo "FAIL (exit $code)" )"
 }
 
-echo "node $(node -v) / pnpm $(pnpm -v) / jest $(pnpm exec jest --version) / $(pnpm exec tsc --version) / esbuild $(pnpm exec esbuild --version)"
+echo "node $(node -v) / pnpm $(pnpm -v) / jest $(pnpm exec jest --version) / $(pnpm exec tsc --version)"
 
 step "1 jest (image-q)" pnpm exec jest --ci --coverageReporters=text --coverageReporters=text-summary
 step "2 build (all)" pnpm -r --no-bail build

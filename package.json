@@ -6,23 +6,20 @@
   "author": "Igor Bezkrovnyi",
   "contributors": [],
   "homepage": "https://github.com/Nanohatan/img-quantization-mochi#readme",
-  "main": "./dist/cjs/image-q.cjs",
-  "module": "./dist/esm/image-q.mjs",
-  "types": "./dist/types/src/index.d.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    "types": "./dist/types/src/index.d.ts",
-    "import": "./dist/esm/image-q.mjs",
-    "require": "./dist/cjs/image-q.cjs",
-    "default": "./dist/esm/image-q.mjs"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('./node_modules/.cache', { recursive: true, force: true })\"",
-    "build": "pnpm compile:types && pnpm compile:esm && pnpm compile:cjs",
+    "build": "node -e \"require('fs').rmSync('./dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "test": "jest",
     "build:docs": "node -e \"require('fs').rmSync('./docs', { recursive: true, force: true })\" && typedoc",
-    "compile:types": "tsc -p tsconfig.build.json",
-    "compile:esm": "esbuild src/index.ts --outfile=dist/esm/image-q.mjs --tsconfig=tsconfig.build.json --format=esm --platform=neutral --sourcemap --target=es2020,chrome58,node12 --bundle",
-    "compile:cjs": "esbuild src/index.ts --outfile=dist/cjs/image-q.cjs --tsconfig=tsconfig.build.json --format=cjs --platform=node --sourcemap --target=es2020,chrome58,node12 --bundle",
     "format": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --write",
     "format:check": "prettier \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\" --check"
   },
@@ -56,7 +53,6 @@
     "@types/jest": "30.0.0",
     "@types/node": "^26.6.10",
     "@types/pngjs": "6.0.5",
-    "esbuild": "^0.28.2",
     "jest": "^30.5.2",
     "pngjs": "7.0.0",
     "prettier": "^3.10.1",

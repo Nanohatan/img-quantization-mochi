@@ -15,6 +15,8 @@ module.exports = {
     escapeString: true,
     printBasicPrototype: true,
   },
+  // src imports use .js extensions (needed for ESM output); map them back to the .ts files
+  moduleNameMapper: { '^(\\.{1,2}/.*)\\.js$': '$1' },
   testRegex: '(test|spec)\\.(jsx?|tsx?)$',
   moduleFileExtensions: ['js', 'json', 'jsx', 'node', 'ts', 'tsx'],
   collectCoverage: true,

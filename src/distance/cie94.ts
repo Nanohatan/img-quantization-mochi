@@ -5,9 +5,9 @@
  *
  * cie94.ts - part of Image Quantization Library
  */
-import { AbstractDistanceCalculator } from './distanceCalculator';
-import { rgb2lab } from '../conversion/rgb2lab';
-import { inRange0to255 } from '../utils/arithmetic';
+import { AbstractDistanceCalculator } from './distanceCalculator.js';
+import { rgb2lab } from '../conversion/rgb2lab.js';
+import { inRange0to255 } from '../utils/arithmetic.js';
 
 /**
  * CIE94 method of delta-e

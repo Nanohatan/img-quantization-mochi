@@ -18,6 +18,12 @@ Complete Image Quantization Library in **TypeScript** _(MIT License)_
 
 ![quantization](quantization.png)
 
+## demo
+```
+docker build -f docker/node26-pnpm12.Dockerfile --target test -t iq-node26 .
+docker run --rm -p 8080:8080 iq-node26 sh -c "pnpm build && pnpm --filter image-q-demo start"
+```
+
 ## Table of Contents
 
 - [<span style="color: red">API Documentation and Usage</span>](https://nanohatan.github.io/img-quantization-mochi/)
@@ -46,9 +52,7 @@ Image Color Number Reduction with alpha support using RGBQuant/NeuQuant/Xiaolin 
    - Advanced API: sync and generator-based
 3. Builds
 
-   - `dist/cjs/image-q.js` - CommonJS
-   - `dist/esm/image-q.js` - ESM (ESNext)
-   - `dist/cjs/image-q.js` - UMD
+   - `dist/index.js` - ES modules only (ES2022). CommonJS code can `require()` it on Node.js 20.19+ / 22.12+
 
 4. Import
    - `HTMLImageElement`

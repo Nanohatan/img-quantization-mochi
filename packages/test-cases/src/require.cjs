@@ -1,4 +1,5 @@
-// CJS consumer of image-q (the `require` condition of its exports).
+// CJS consumer of image-q. image-q is ESM only, so this checks `require(esm)`
+// (Node.js 20.19+ / 22.12+).
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const iq = require('image-q');

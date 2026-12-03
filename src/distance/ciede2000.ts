@@ -5,9 +5,9 @@
  *
  * ciede2000.ts - part of Image Quantization Library
  */
-import { AbstractDistanceCalculator } from './distanceCalculator';
-import { rgb2lab } from '../conversion/rgb2lab';
-import { degrees2radians, inRange0to255 } from '../utils/arithmetic';
+import { AbstractDistanceCalculator } from './distanceCalculator.js';
+import { rgb2lab } from '../conversion/rgb2lab.js';
+import { degrees2radians, inRange0to255 } from '../utils/arithmetic.js';
 
 /**
  * CIEDE2000 algorithm - Adapted from Sharma et al's MATLAB implementation at

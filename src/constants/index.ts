@@ -5,6 +5,6 @@
  *
  * constants.ts - part of Image Quantization Library
  */
-import * as bt709 from './bt709';
+import * as bt709 from './bt709.js';
 
 export { bt709 };

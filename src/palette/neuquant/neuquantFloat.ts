@@ -25,13 +25,13 @@
  *
  * neuquant.ts - part of Image Quantization Library
  */
-import { Palette } from '../../utils/palette';
-import { Point } from '../../utils/point';
-import { PointContainer } from '../../utils/pointContainer';
-import { AbstractDistanceCalculator } from '../../distance/distanceCalculator';
-import { AbstractPaletteQuantizer } from '../paletteQuantizer';
-import { PaletteQuantizerYieldValue } from '../paletteQuantizerYieldValue';
-import { ProgressTracker } from '../../utils';
+import { Palette } from '../../utils/palette.js';
+import { Point } from '../../utils/point.js';
+import { PointContainer } from '../../utils/pointContainer.js';
+import { AbstractDistanceCalculator } from '../../distance/distanceCalculator.js';
+import { AbstractPaletteQuantizer } from '../paletteQuantizer.js';
+import { PaletteQuantizerYieldValue } from '../paletteQuantizerYieldValue.js';
+import { ProgressTracker } from '../../utils/index.js';
 
 // bias for colour values
 const networkBiasShift = 3;

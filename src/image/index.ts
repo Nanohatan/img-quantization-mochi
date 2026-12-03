@@ -6,8 +6,8 @@
  * iq.ts - Image Quantization Library
  */
 
-export { AbstractImageQuantizer } from './imageQuantizer';
-export { ImageQuantizerYieldValue } from './imageQuantizerYieldValue';
-export { NearestColor } from './nearestColor';
-export { ErrorDiffusionArray, ErrorDiffusionArrayKernel } from './array';
-export { ErrorDiffusionRiemersma } from './riemersma';
+export { AbstractImageQuantizer } from './imageQuantizer.js';
+export { ImageQuantizerYieldValue } from './imageQuantizerYieldValue.js';
+export { NearestColor } from './nearestColor.js';
+export { ErrorDiffusionArray, ErrorDiffusionArrayKernel } from './array.js';
+export { ErrorDiffusionRiemersma } from './riemersma.js';

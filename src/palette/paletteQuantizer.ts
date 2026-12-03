@@ -5,8 +5,8 @@
  *
  * common.ts - part of Image Quantization Library
  */
-import { PointContainer } from '../utils/pointContainer';
-import { PaletteQuantizerYieldValue } from './paletteQuantizerYieldValue';
+import { PointContainer } from '../utils/pointContainer.js';
+import { PaletteQuantizerYieldValue } from './paletteQuantizerYieldValue.js';
 
 export abstract class AbstractPaletteQuantizer {
   abstract sample(pointContainer: PointContainer): void;

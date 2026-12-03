@@ -5,12 +5,12 @@
  *
  * nearestColor.ts - part of Image Quantization Library
  */
-import { AbstractImageQuantizer } from './imageQuantizer';
-import { AbstractDistanceCalculator } from '../distance/distanceCalculator';
-import { PointContainer } from '../utils/pointContainer';
-import { Palette } from '../utils/palette';
-import { ImageQuantizerYieldValue } from './imageQuantizerYieldValue';
-import { ProgressTracker } from '../utils/progressTracker';
+import { AbstractImageQuantizer } from './imageQuantizer.js';
+import { AbstractDistanceCalculator } from '../distance/distanceCalculator.js';
+import { PointContainer } from '../utils/pointContainer.js';
+import { Palette } from '../utils/palette.js';
+import { ImageQuantizerYieldValue } from './imageQuantizerYieldValue.js';
+import { ProgressTracker } from '../utils/progressTracker.js';
 
 export class NearestColor extends AbstractImageQuantizer {
   private _distance: AbstractDistanceCalculator;

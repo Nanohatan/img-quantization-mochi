@@ -1,4 +1,4 @@
-import { PointContainer } from '../utils';
+import { PointContainer } from '../utils/index.js';
 
 export interface ImageQuantizerYieldValue {
   progress: number;

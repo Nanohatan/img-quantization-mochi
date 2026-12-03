@@ -5,10 +5,10 @@
  *
  * iq.ts - Image Quantization Library
  */
-export { rgb2xyz } from './rgb2xyz';
-export { rgb2hsl } from './rgb2hsl';
-export { rgb2lab } from './rgb2lab';
-export { lab2xyz } from './lab2xyz';
-export { lab2rgb } from './lab2rgb';
-export { xyz2lab } from './xyz2lab';
-export { xyz2rgb } from './xyz2rgb';
+export { rgb2xyz } from './rgb2xyz.js';
+export { rgb2hsl } from './rgb2hsl.js';
+export { rgb2lab } from './rgb2lab.js';
+export { lab2xyz } from './lab2xyz.js';
+export { lab2rgb } from './lab2rgb.js';
+export { xyz2lab } from './xyz2lab.js';
+export { xyz2rgb } from './xyz2rgb.js';

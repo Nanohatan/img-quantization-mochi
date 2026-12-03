@@ -5,8 +5,8 @@
  *
  * hueStatistics.ts - part of Image Quantization Library
  */
-import { rgb2hsl } from '../conversion/rgb2hsl';
-import { hueGroup } from './palette';
+import { rgb2hsl } from '../conversion/rgb2hsl.js';
+import { hueGroup } from './palette.js';
 
 class HueGroup {
   num = 0;

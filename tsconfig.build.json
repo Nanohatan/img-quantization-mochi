@@ -1,12 +1,14 @@
 {
-  // Emit the published type declarations only (JS is built by esbuild).
-  // src only, so tests do not end up in dist/types. rootDir "." keeps the
-  // layout dist/types/src/... that package.json "types" points to.
+  // Build the published package: ES modules + type declarations from src to dist.
+  // nodenext checks that every relative import has its .js extension, so the
+  // output runs as-is in Node.js and in bundlers.
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "rootDir": ".",
-    "declarationDir": "dist/types",
-    "emitDeclarationOnly": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "rootDir": "src",
+    "outDir": "dist",
     "types": []
   },
   "include": ["src"]

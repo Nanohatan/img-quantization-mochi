@@ -5,8 +5,8 @@
  *
  * lab2rgb.ts - part of Image Quantization Library
  */
-import { lab2xyz } from './lab2xyz';
-import { xyz2rgb } from './xyz2rgb';
+import { lab2xyz } from './lab2xyz.js';
+import { xyz2rgb } from './xyz2rgb.js';
 
 export function lab2rgb(L: number, a: number, b: number) {
   const xyz = lab2xyz(L, a, b);

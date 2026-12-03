@@ -5,14 +5,14 @@
  *
  * ditherErrorDiffusionArray.ts - part of Image Quantization Library
  */
-import { AbstractImageQuantizer } from './imageQuantizer';
-import { AbstractDistanceCalculator } from '../distance/distanceCalculator';
-import { PointContainer } from '../utils/pointContainer';
-import { Palette } from '../utils/palette';
-import { Point } from '../utils/point';
-import { inRange0to255Rounded } from '../utils/arithmetic';
-import { ImageQuantizerYieldValue } from './imageQuantizerYieldValue';
-import { ProgressTracker } from '../utils/progressTracker';
+import { AbstractImageQuantizer } from './imageQuantizer.js';
+import { AbstractDistanceCalculator } from '../distance/distanceCalculator.js';
+import { PointContainer } from '../utils/pointContainer.js';
+import { Palette } from '../utils/palette.js';
+import { Point } from '../utils/point.js';
+import { inRange0to255Rounded } from '../utils/arithmetic.js';
+import { ImageQuantizerYieldValue } from './imageQuantizerYieldValue.js';
+import { ProgressTracker } from '../utils/progressTracker.js';
 
 // TODO: is it the best name for this enum "kernel"?
 export enum ErrorDiffusionArrayKernel {

@@ -5,4 +5,4 @@
  *
  * iq.ts - Image Quantization Library
  */
-export { ssim } from './ssim';
+export { ssim } from './ssim.js';

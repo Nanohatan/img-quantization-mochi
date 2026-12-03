@@ -1,5 +1,5 @@
-import { ProgressTracker } from '../../utils/progressTracker';
-import { ImageQuantizerYieldValue } from '../imageQuantizerYieldValue';
+import { ProgressTracker } from '../../utils/progressTracker.js';
+import { ImageQuantizerYieldValue } from '../imageQuantizerYieldValue.js';
 
 enum Direction {
   NONE = 0,

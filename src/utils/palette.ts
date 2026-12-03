@@ -6,10 +6,10 @@
  * palette.ts - part of Image Quantization Library
  */
 
-import { Point } from './point';
-import { PointContainer } from './pointContainer';
-import { AbstractDistanceCalculator } from '../distance/distanceCalculator';
-import { rgb2hsl } from '../conversion/rgb2hsl';
+import { Point } from './point.js';
+import { PointContainer } from './pointContainer.js';
+import { AbstractDistanceCalculator } from '../distance/distanceCalculator.js';
+import { rgb2hsl } from '../conversion/rgb2hsl.js';
 
 // TODO: make paletteArray via pointContainer, so, export will be available via pointContainer.exportXXX
 
