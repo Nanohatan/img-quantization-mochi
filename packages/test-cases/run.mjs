@@ -1,6 +1,6 @@
 // Test image-q the way users get it: pack it (same tarball as `npm publish`),
 // unpack it into ./node_modules/image-q, then load it
-//   1. from Node directly (ESM `import` and CJS `require`)
+//   1. from Node directly (ESM `import`, and `require(esm)` from CommonJS)
 //   2. from an app bundled with Vite
 //   3. from an app bundled with webpack
 // image-q (the repo root package) must be built first (`pnpm build` at the root).
@@ -25,7 +25,13 @@ try {
   rmSync(target, { recursive: true, force: true });
   mkdirSync(target, { recursive: true });
   // npm tarballs put everything under package/
-  run('tar', ['-xzf', join(packDir, tarball), '-C', target, '--strip-components=1']);
+  run('tar', [
+    '-xzf',
+    join(packDir, tarball),
+    '-C',
+    target,
+    '--strip-components=1',
+  ]);
 } finally {
   rmSync(packDir, { recursive: true, force: true });
 }

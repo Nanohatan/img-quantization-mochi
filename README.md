@@ -6,6 +6,7 @@
 > algorithms are unchanged and covered by the original snapshot tests.
 >
 > - Demo: https://nanohatan.github.io/img-quantization-mochi/demo/
+> - Changes in this fork: [CHANGELOG.md](CHANGELOG.md)
 > - Not published to npm. `npm install image-q` installs the upstream package.
 > - All credit for the library goes to the original author. See [LICENSE](LICENSE).
 
