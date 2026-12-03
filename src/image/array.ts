@@ -14,18 +14,22 @@ import { inRange0to255Rounded } from '../utils/arithmetic.js';
 import { ImageQuantizerYieldValue } from './imageQuantizerYieldValue.js';
 import { ProgressTracker } from '../utils/progressTracker.js';
 
-// TODO: is it the best name for this enum "kernel"?
-export enum ErrorDiffusionArrayKernel {
-  FloydSteinberg = 0,
-  FalseFloydSteinberg,
-  Stucki,
-  Atkinson,
-  Jarvis,
-  Burkes,
-  Sierra,
-  TwoSierra,
-  SierraLite,
-}
+// TODO: is it the best name for this "kernel"?
+// A plain object instead of an enum (erasable TypeScript syntax only); the values
+// are the same numbers as before, so `ErrorDiffusionArrayKernel.Stucki` and `2` both work.
+export const ErrorDiffusionArrayKernel = {
+  FloydSteinberg: 0,
+  FalseFloydSteinberg: 1,
+  Stucki: 2,
+  Atkinson: 3,
+  Jarvis: 4,
+  Burkes: 5,
+  Sierra: 6,
+  TwoSierra: 7,
+  SierraLite: 8,
+} as const;
+export type ErrorDiffusionArrayKernel =
+  (typeof ErrorDiffusionArrayKernel)[keyof typeof ErrorDiffusionArrayKernel];
 
 // http://www.tannerhelland.com/4660/dithering-eleven-algorithms-source-code/
 export class ErrorDiffusionArray extends AbstractImageQuantizer {

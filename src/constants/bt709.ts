@@ -10,23 +10,23 @@
  * sRGB (based on ITU-R Recommendation BT.709)
  * http://en.wikipedia.org/wiki/SRGB
  */
-export enum Y {
-  RED = 0.2126,
-  GREEN = 0.7152,
-  BLUE = 0.0722,
-  WHITE = 1,
-}
+export const Y = {
+  RED: 0.2126,
+  GREEN: 0.7152,
+  BLUE: 0.0722,
+  WHITE: 1,
+} as const;
 
-export enum x {
-  RED = 0.64,
-  GREEN = 0.3,
-  BLUE = 0.15,
-  WHITE = 0.3127,
-}
+export const x = {
+  RED: 0.64,
+  GREEN: 0.3,
+  BLUE: 0.15,
+  WHITE: 0.3127,
+} as const;
 
-export enum y {
-  RED = 0.33,
-  GREEN = 0.6,
-  BLUE = 0.06,
-  WHITE = 0.329,
-}
+export const y = {
+  RED: 0.33,
+  GREEN: 0.6,
+  BLUE: 0.06,
+  WHITE: 0.329,
+} as const;

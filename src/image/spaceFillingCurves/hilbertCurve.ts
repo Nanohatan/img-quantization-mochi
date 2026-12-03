@@ -1,13 +1,14 @@
 import { ProgressTracker } from '../../utils/progressTracker.js';
 import { ImageQuantizerYieldValue } from '../imageQuantizerYieldValue.js';
 
-enum Direction {
-  NONE = 0,
-  UP,
-  LEFT,
-  RIGHT,
-  DOWN,
-}
+const Direction = {
+  NONE: 0,
+  UP: 1,
+  LEFT: 2,
+  RIGHT: 3,
+  DOWN: 4,
+} as const;
+type Direction = (typeof Direction)[keyof typeof Direction];
 
 interface Data {
   x: number;

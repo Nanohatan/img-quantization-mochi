@@ -23,6 +23,9 @@
     "preserveConstEnums": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
+    // No enums, namespaces or parameter properties: the code is plain JS plus
+    // types, so it can also run with type stripping (e.g. Node.js)
+    "erasableSyntaxOnly": true,
 
     "pretty": true
   },
