@@ -1,7 +1,7 @@
 import * as iq from 'image-q';
 
-var p1 = iq.utils.Point.createByRGBA(0, 0, 0, 0),
-  p2 = iq.utils.Point.createByRGBA(255, 255, 255, 0);
+var p1 = iq.utils.Point.fromRGBA(0, 0, 0, 0),
+  p2 = iq.utils.Point.fromRGBA(255, 255, 255, 0);
 
 console.log(new iq.distance.CIEDE2000().calculateNormalized(p1, p2));
 

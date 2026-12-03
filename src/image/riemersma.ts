@@ -84,7 +84,7 @@ export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
         a += e.a * weight;
       }
 
-      const correctedPoint = Point.createByRGBA(
+      const correctedPoint = Point.fromRGBA(
         inRange0to255Rounded(r),
         inRange0to255Rounded(g),
         inRange0to255Rounded(b),
@@ -107,7 +107,7 @@ export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
       errorQueue[tail].a = p.a - quantizedPoint.a;
 
       // update point
-      p.from(quantizedPoint);
+      p.copyFrom(quantizedPoint);
     });
 
     yield {

@@ -25,8 +25,8 @@ function doTests(ciede2000: distance.CIEDE2000) {
     dataInLab.forEach((item) => {
       const rgb1 = conversion.lab2rgb(item.Lab1.L, item.Lab1.a, item.Lab1.b);
       const rgb2 = conversion.lab2rgb(item.Lab2.L, item.Lab2.a, item.Lab2.b);
-      const point1 = utils.Point.createByRGBA(rgb1.r, rgb1.g, rgb1.b, 0);
-      const point2 = utils.Point.createByRGBA(rgb2.r, rgb2.g, rgb2.b, 0);
+      const point1 = utils.Point.fromRGBA(rgb1.r, rgb1.g, rgb1.b, 0);
+      const point2 = utils.Point.fromRGBA(rgb2.r, rgb2.g, rgb2.b, 0);
 
       test(`Colors: Lab1 = ${dir(item.Lab1)}, Lab2 = ${dir(
         item.Lab2,

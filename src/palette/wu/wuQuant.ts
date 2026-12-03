@@ -164,7 +164,7 @@ export class WuQuant extends AbstractPaletteQuantizer {
         const b = this._blues[paletteIndex] / sum;
         const a = this._alphas[paletteIndex] / sum;
 
-        const color = Point.createByRGBA(r | 0, g | 0, b | 0, a | 0);
+        const color = Point.fromRGBA(r | 0, g | 0, b | 0, a | 0);
         palette.add(color);
       }
     }

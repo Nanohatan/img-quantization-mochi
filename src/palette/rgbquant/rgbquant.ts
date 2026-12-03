@@ -109,7 +109,7 @@ export class RGBQuant extends AbstractPaletteQuantizer {
     const usageArray = new Array(idxi32.length);
 
     for (let i = 0; i < idxi32.length; i++) {
-      colorArray.push(Point.createByUint32(idxi32[i]));
+      colorArray.push(Point.fromUint32(idxi32[i]));
       usageArray[i] = 1;
     }
 

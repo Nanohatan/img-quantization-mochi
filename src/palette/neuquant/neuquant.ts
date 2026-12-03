@@ -54,7 +54,7 @@ class Neuron {
    * r = Math.min(255, (neuron.r + (1 << (networkBiasShift - 1))) >> networkBiasShift);
    */
   toPoint() {
-    return Point.createByRGBA(
+    return Point.fromRGBA(
       this.r >> networkBiasShift,
       this.g >> networkBiasShift,
       this.b >> networkBiasShift,

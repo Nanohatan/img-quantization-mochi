@@ -115,9 +115,9 @@ export class ErrorDiffusionArray extends AbstractImageQuantizer {
         // originalPoint = new Utils.Point(),
         const error = errorLine[x];
 
-        originalPoint.from(point);
+        originalPoint.copyFrom(point);
 
-        const correctedPoint = Point.createByRGBA(
+        const correctedPoint = Point.fromRGBA(
           inRange0to255Rounded(point.r + error[0]),
           inRange0to255Rounded(point.g + error[1]),
           inRange0to255Rounded(point.b + error[2]),
@@ -129,7 +129,7 @@ export class ErrorDiffusionArray extends AbstractImageQuantizer {
           this._distance,
           correctedPoint,
         );
-        point.from(palettePoint);
+        point.copyFrom(palettePoint);
 
         // dithering strength
         if (this._minColorDistance) {

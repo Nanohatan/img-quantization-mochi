@@ -42,7 +42,7 @@ export class NearestColor extends AbstractImageQuantizer {
         // Image pixel
         const point = pointArray[idx];
         // Reduced pixel
-        point.from(palette.getNearestColor(this._distance, point));
+        point.copyFrom(palette.getNearestColor(this._distance, point));
       }
     }
 

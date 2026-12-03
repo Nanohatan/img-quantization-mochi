@@ -30,7 +30,7 @@ function readPNG(file) {
 function getPalette() {
   const palette = new iq.utils.Palette();
   files.palette.palette.forEach((color) => {
-    palette.add(iq.utils.Point.createByQuadruplet(color));
+    palette.add(iq.utils.Point.fromQuadruplet(color));
   });
   return palette;
 }

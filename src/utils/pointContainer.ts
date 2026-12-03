@@ -48,9 +48,7 @@ export class PointContainer {
     clone._height = this._height;
 
     for (let i = 0, l = this._pointArray.length; i < l; i++) {
-      clone._pointArray[i] = Point.createByUint32(
-        this._pointArray[i].uint32 | 0,
-      ); // "| 0" is added for v8 optimization
+      clone._pointArray[i] = Point.fromUint32(this._pointArray[i].uint32 | 0); // "| 0" is added for v8 optimization
     }
 
     return clone;
@@ -127,7 +125,7 @@ export class PointContainer {
     container._height = height;
 
     for (let i = 0, l = uint32Array.length; i < l; i++) {
-      container._pointArray[i] = Point.createByUint32(uint32Array[i] | 0); // "| 0" is added for v8 optimization
+      container._pointArray[i] = Point.fromUint32(uint32Array[i] | 0); // "| 0" is added for v8 optimization
     }
 
     return container;
