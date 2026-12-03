@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as iq from 'image-q';
 import { distance } from 'image-q';
+import * as dom from 'image-q/dom';
 import './quantize.mjs';
 
 test('static import as namespace', () => {
@@ -11,6 +12,12 @@ test('static import as namespace', () => {
 
 test('static import of named export', () => {
   assert.notEqual(distance.Euclidean, undefined);
+});
+
+test('the image-q/dom entry point resolves', () => {
+  // Only checks the export: the functions need a DOM, which Node.js does not have
+  assert.equal(typeof dom.fromHTMLImageElement, 'function');
+  assert.equal(typeof dom.fromHTMLCanvasElement, 'function');
 });
 
 test('dynamic import', async () => {

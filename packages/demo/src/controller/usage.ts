@@ -1,4 +1,5 @@
 import * as iq from 'image-q';
+import { fromHTMLImageElement } from 'image-q/dom';
 
 export class QuantizationUsage {
   static drawPixels(pointContainer, width0, width1?: number) {
@@ -81,7 +82,7 @@ export class QuantizationUsage {
       palette: iq.utils.Palette,
       image: iq.utils.PointContainer;
 
-    pointBuffer = iq.utils.PointContainer.fromHTMLImageElement(img);
+    pointBuffer = fromHTMLImageElement(img);
     originalPointBuffer = pointBuffer.clone();
 
     var time = Date.now();

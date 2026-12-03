@@ -71,31 +71,16 @@ export class PointContainer {
     return new Uint8Array(this.toUint32Array().buffer);
   }
 
-  static fromHTMLImageElement(img: HTMLImageElement) {
-    const width = img.naturalWidth;
-    const height = img.naturalHeight;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-
-    const ctx = canvas.getContext('2d')!;
-    ctx.drawImage(img, 0, 0, width, height, 0, 0, width, height);
-
-    return PointContainer.fromHTMLCanvasElement(canvas);
-  }
-
-  static fromHTMLCanvasElement(canvas: HTMLCanvasElement) {
-    const width = canvas.width;
-    const height = canvas.height;
-
-    const ctx = canvas.getContext('2d')!;
-    const imgData = ctx.getImageData(0, 0, width, height);
-
-    return PointContainer.fromImageData(imgData);
-  }
-
-  static fromImageData(imageData: ImageData) {
+  /**
+   * From an ImageData (browser canvas) or anything with the same shape,
+   * such as the image data of node-canvas or @napi-rs/canvas.
+   * For HTML image and canvas elements, see the `image-q/dom` entry point.
+   */
+  static fromImageData(imageData: {
+    width: number;
+    height: number;
+    data: Uint8ClampedArray | Uint8Array;
+  }) {
     const width = imageData.width;
     const height = imageData.height;
 

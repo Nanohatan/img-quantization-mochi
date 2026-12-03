@@ -150,24 +150,27 @@ export type ImageQuantization =
 
 ## Image Import Sources
 
-| API                                      | Source                                                                                                   |                         |
-| :--------------------------------------- | -------------------------------------------------------------------------------------------------------- | :---------------------- |
-| **_Canvas related_**                     |                                                                                                          |                         |
-| [[PointContainer.fromHTMLCanvasElement]] | [HTMLCanvasElement](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement)                        |                         |
-| [[PointContainer.fromImageData]]         | [ImageData](https://developer.mozilla.org/en-US/docs/Web/API/ImageData)                                  | ctx.getImageData()      |
-| [[PointContainer.fromUint8Array]]        | [Uint8ClampedArray](https://developer.mozilla.org/docs/Web/API/ImageData/data)                           | ctx.getImageData().data |
-| [[PointContainer.fromUint8Array]]        | [deprecated CanvasPixelArray](https://www.w3.org/Bugs/Public/show_bug.cgi?id=12586)                      | ctx.getImageData().data |
-| **_Other_**                              |                                                                                                          |                         |
-| [[PointContainer.fromHTMLImageElement]]  | [HTMLImageElement](https://developer.mozilla.org/docs/Web/API/HTMLImageElement)                          |                         |
-| [[PointContainer.fromImageData]]         | [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)                |                         |
-| [[PointContainer.fromUint8Array]]        | [Uint8Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)   |                         |
-| [[PointContainer.fromUint32Array]]       | [Uint32Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) |                         |
+| API                                     | Source                                                                                                   |                         |
+| :-------------------------------------- | -------------------------------------------------------------------------------------------------------- | :---------------------- |
+| **_Canvas related_**                    |                                                                                                          |                         |
+| `fromHTMLCanvasElement` (`image-q/dom`) | [HTMLCanvasElement](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement)                        |                         |
+| [[PointContainer.fromImageData]]        | [ImageData](https://developer.mozilla.org/en-US/docs/Web/API/ImageData)                                  | ctx.getImageData()      |
+| [[PointContainer.fromUint8Array]]       | [Uint8ClampedArray](https://developer.mozilla.org/docs/Web/API/ImageData/data)                           | ctx.getImageData().data |
+| [[PointContainer.fromUint8Array]]       | [deprecated CanvasPixelArray](https://www.w3.org/Bugs/Public/show_bug.cgi?id=12586)                      | ctx.getImageData().data |
+| **_Other_**                             |                                                                                                          |                         |
+| `fromHTMLImageElement` (`image-q/dom`)  | [HTMLImageElement](https://developer.mozilla.org/docs/Web/API/HTMLImageElement)                          |                         |
+| [[PointContainer.fromImageData]]        | [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)                |                         |
+| [[PointContainer.fromUint8Array]]       | [Uint8Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)   |                         |
+| [[PointContainer.fromUint32Array]]      | [Uint32Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) |                         |
 
 Usage:
 
 ```ts
+// Browser helpers live in a separate entry point, so the main one has no DOM code
+import { fromHTMLCanvasElement } from 'image-q/dom';
+
 const canvas = document.querySelector('#canvas');
-const pointContainer = PointContainer.fromHTMLCanvasElement(canvas);
+const pointContainer = fromHTMLCanvasElement(canvas);
 ```
 
 ## Color Distance
@@ -325,7 +328,8 @@ img.src = "http://pixabay.com/static/uploads/photo/2012/04/11/11/32/letter-a-275
 var targetColors = 256;
 
 // create pointContainer and fill it with image
-var pointContainer = iq.utils.PointContainer.fromHTMLImageElement(img);
+// (fromHTMLImageElement is imported from 'image-q/dom')
+var pointContainer = fromHTMLImageElement(img);
 
 // create chosen distance calculator (see classes inherited from `iq.distance.AbstractDistanceCalculator`)
 var distanceCalculator = new iq.distance.Euclidean();
