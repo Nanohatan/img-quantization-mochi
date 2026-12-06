@@ -14,10 +14,12 @@ export interface PointRGBA {
   a: number;
 }
 
+// v8 optimized class:
+// 1) "constructor" should have initialization with worst types
+// 2) "set" should have |0 / >>> 0
 /**
- * v8 optimized class
- * 1) "constructor" should have initialization with worst types
- * 2) "set" should have |0 / >>> 0
+ * One color (RGBA, 0 to 255 per channel). Create it with
+ * {@link Point.fromRGBA}, {@link Point.fromUint32} or {@link Point.fromQuadruplet}.
  */
 export class Point implements PointRGBA {
   r: number;

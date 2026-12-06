@@ -7,16 +7,21 @@
  */
 import { AbstractDistanceCalculator } from './distanceCalculator.js';
 
+// TODO: check quality of this distance equation
+// TODO: ask author for usage rights
 /**
- * TODO: check quality of this distance equation
- * TODO: ask author for usage rights
- * taken from:
- * {@link http://stackoverflow.com/questions/4754506/color-similarity-distance-in-rgba-color-space/8796867#8796867}
- * {@link https://github.com/pornel/pngquant/blob/cc39b47799a7ff2ef17b529f9415ff6e6b213b8f/lib/pam.h#L148}
+ * The color distance used by pngquant: compares the colors blended on black
+ * and on white, so it takes alpha into account.
+ *
+ * Taken from:
+ * - {@link http://stackoverflow.com/questions/4754506/color-similarity-distance-in-rgba-color-space/8796867#8796867}
+ * - {@link https://github.com/pornel/pngquant/blob/cc39b47799a7ff2ef17b529f9415ff6e6b213b8f/lib/pam.h#L148}
  */
 export class PNGQuant extends AbstractDistanceCalculator {
   /**
-   * Author's comments
+   * The derivation, from the pngquant author's comments:
+   *
+   * ```text
    * px_b.rgb = px.rgb + 0*(1-px.a) // blend px on black
    * px_b.a   = px.a   + 1*(1-px.a)
    * px_w.rgb = px.rgb + 1*(1-px.a) // blend px on white
@@ -29,7 +34,7 @@ export class PNGQuant extends AbstractDistanceCalculator {
    *
    * (px.rgb - px.a) - (py.rgb - py.a)
    * (px.rgb - py.rgb) + (py.a - px.a)
-   *
+   * ```
    */
   calculateRaw(
     r1: number,

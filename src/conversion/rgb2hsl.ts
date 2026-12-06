@@ -8,11 +8,13 @@
 import { min3, max3 } from '../utils/arithmetic.js';
 
 /**
- * Calculate HSL from RGB
- * Hue is in degrees [0..360]
- * Lightness: [0..1]
- * Saturation: [0..1]
- * http://web.archive.org/web/20060914040436/http://local.wasp.uwa.edu.au/~pbourke/colour/hsl/
+ * Calculate HSL from RGB.
+ *
+ * - Hue: degrees, 0 to 360
+ * - Lightness: 0 to 1
+ * - Saturation: 0 to 1
+ *
+ * See {@link http://web.archive.org/web/20060914040436/http://local.wasp.uwa.edu.au/~pbourke/colour/hsl/}
  */
 export function rgb2hsl(r: number, g: number, b: number) {
   const min = min3(r, g, b);

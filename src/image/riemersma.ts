@@ -52,7 +52,8 @@ export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
   }
 
   /**
-   * Mutates pointContainer
+   * Apply the palette with error diffusion along a Hilbert curve, step by step (a generator).
+   * Note: changes the pixels of `pointContainer`.
    */
   *quantize(pointContainer: PointContainer, palette: Palette) {
     const pointArray = pointContainer.getPointArray();

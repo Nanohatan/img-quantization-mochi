@@ -21,7 +21,8 @@ export class NearestColor extends AbstractImageQuantizer {
   }
 
   /**
-   * Mutates pointContainer
+   * Apply the palette by replacing each pixel with its nearest palette color, step by step (a generator).
+   * Note: changes the pixels of `pointContainer`.
    */
   *quantize(
     pointContainer: PointContainer,

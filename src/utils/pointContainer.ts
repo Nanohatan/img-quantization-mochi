@@ -7,9 +7,11 @@
  */
 import { Point } from './point.js';
 
+// v8 optimizations done.
+// fromXXX methods are static to move out polymorphic code from class instance itself.
 /**
- * v8 optimizations done.
- * fromXXX methods are static to move out polymorphic code from class instance itself.
+ * An image: RGBA pixels (as {@link Point}s) with a width and a height.
+ * Create it with the static `fromXXX` methods, read it with `toUint8Array` or `toUint32Array`.
  */
 export class PointContainer {
   private readonly _pointArray: Point[];
@@ -71,7 +73,7 @@ export class PointContainer {
 
   /**
    * From an ImageData (browser canvas) or anything with the same shape,
-   * such as the image data of node-canvas or @napi-rs/canvas.
+   * such as the image data of `node-canvas` or `@napi-rs/canvas`.
    * For HTML image and canvas elements, see the `image-q/dom` entry point.
    */
   static fromImageData(imageData: {

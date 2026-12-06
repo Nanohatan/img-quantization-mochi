@@ -10,14 +10,15 @@ import { rgb2lab } from '../conversion/rgb2lab.js';
 import { degrees2radians, inRange0to255 } from '../utils/arithmetic.js';
 
 /**
- * CIEDE2000 algorithm - Adapted from Sharma et al's MATLAB implementation at
- * http://www.ece.rochester.edu/~gsharma/ciede2000/
+ * CIEDE2000 color difference: the most accurate distance here, and the slowest.
+ * Adapted from Sharma et al.'s MATLAB implementation at
+ * {@link http://www.ece.rochester.edu/~gsharma/ciede2000/}
  */
 export class CIEDE2000 extends AbstractDistanceCalculator {
   /**
-   * Weight in distance: 0.25
-   * Max DeltaE: 100
-   * Max DeltaA: 255
+   * - Weight in distance: 0.25
+   * - Max DeltaE: 100
+   * - Max DeltaA: 255
    */
   private static readonly _kA = (0.25 * 100) / 255;
   private static readonly _pow25to7 = 25 ** 7;

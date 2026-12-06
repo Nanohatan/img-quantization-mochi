@@ -10,14 +10,14 @@ import { rgb2lab } from '../conversion/rgb2lab.js';
 import { inRange0to255 } from '../utils/arithmetic.js';
 
 /**
- * CIE94 method of delta-e
- * http://en.wikipedia.org/wiki/Color_difference#CIE94
+ * CIE94 color difference (delta E), computed in the CIE L\*a\*b\* color space.
+ * See {@link http://en.wikipedia.org/wiki/Color_difference#CIE94}
  */
 export abstract class AbstractCIE94 extends AbstractDistanceCalculator {
   /**
-   * Weight in distance: 0.25
-   * Max DeltaE: 100
-   * Max DeltaA: 255
+   * - Weight in distance: 0.25
+   * - Max DeltaE: 100
+   * - Max DeltaA: 255
    */
   declare protected _kA: number;
   declare protected _Kl: number;

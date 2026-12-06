@@ -57,10 +57,12 @@ export class ErrorDiffusionArray extends AbstractImageQuantizer {
     this._calculateErrorLikeGIMP = calculateErrorLikeGIMP;
   }
 
+  // Adapted from http://jsbin.com/iXofIji/2/edit by PAEz. Fixed version: it does not
+  // use the image pixels to store the error, and it does not have the
+  // 0.3 + 0.3 + 0.3 + 0.3 = 0 error.
   /**
-   * adapted from http://jsbin.com/iXofIji/2/edit by PAEz
-   * fixed version. it doesn't use image pixels as error storage, also it doesn't have 0.3 + 0.3 + 0.3 + 0.3 = 0 error
-   * Mutates pointContainer
+   * Apply the palette with error diffusion, step by step (a generator).
+   * Note: changes the pixels of `pointContainer`.
    */
   *quantize(
     pointContainer: PointContainer,

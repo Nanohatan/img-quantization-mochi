@@ -7,8 +7,11 @@
  */
 import { AbstractDistanceCalculator } from './distanceCalculator.js';
 
+// TODO: Name it
 /**
- * TODO: Name it: http://www.compuphase.com/cmetric.htm
+ * The "colour metric" by compuphase: a weighted RGB distance that is cheap to compute
+ * and close to how people see color differences.
+ * See {@link http://www.compuphase.com/cmetric.htm}
  */
 export class CMetric extends AbstractDistanceCalculator {
   calculateRaw(
