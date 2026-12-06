@@ -20,3 +20,4 @@ export {
   ProgressTracker,
   arithmetic,
 };
+export type { PointRGBA } from './point.js';

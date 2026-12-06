@@ -24,6 +24,9 @@ export type {
   ImageQuantization,
   PaletteQuantization,
   ColorDistanceFormula,
+  BuildPaletteOptions,
+  ApplyPaletteOptions,
+  ProgressOptions,
 } from './basicAPI.js';
 
 export { constants, conversion, distance, palette, image, quality, utils };

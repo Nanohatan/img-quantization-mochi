@@ -4,6 +4,7 @@
   "theme": "default",
   "tsconfig": "tsconfig.json",
   "exclude": ["**/*.spec.ts"],
+  "excludeTags": ["@preserve"],
 
   "excludePrivate": true,
   "excludeExternals": true,
