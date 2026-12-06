@@ -3,74 +3,92 @@
 > (current Node/pnpm/TypeScript, fewer dependencies). The quantization
 > algorithms are unchanged and covered by the original snapshot tests.
 >
-> - Source: [Nanohatan/img-quantization-mochi](https://github.com/Nanohatan/img-quantization-mochi)
-> - Not published to npm. `npm install image-q` installs the upstream package.
+> - Source: [Nanohatan/img-quantization-mochi](https://github.com/Nanohatan/img-quantization-mochi), changes: [CHANGELOG.md](https://github.com/Nanohatan/img-quantization-mochi/blob/main/CHANGELOG.md)
+> - Not published to npm. `npm install image-q` installs the upstream package, whose API differs (see the changelog).
 > - All credit for the library goes to the original author. See [LICENSE](https://github.com/Nanohatan/img-quantization-mochi/blob/main/LICENSE).
 
-Image Color Number Reduction with alpha support using RGBQuant/NeuQuant/Xiaolin Wu's algorithms and Euclidean/Manhattan/CIEDE2000 color distance formulas in TypeScript
+Reduce the number of colors in an image, with alpha support: RGBQuant, NeuQuant and Xiaolin Wu's
+algorithms, Euclidean, Manhattan, CIEDE2000 and other color distance formulas, and error-diffusion
+dithering. Written in TypeScript.
+
+- **ES modules only** (ES2022). CommonJS code can `require()` it on Node.js 20.19+ / 22.12+.
+- **Two entry points:** `image-q` works anywhere; `image-q/dom` adds helpers for `<img>` and
+  `<canvas>` in browsers.
+- **Pixels in, pixels out.** image-q works on RGBA pixel data. Decoding and encoding image files
+  (PNG, JPEG, …) is up to you: the browser (`<img>`, canvas) or a library such as `pngjs` or `sharp`.
 
 # Table of Contents
 
 - [Basic API](#basic-api)
-  - [Tutorial](#basic-api-tutorial)
-  - [Build Palette](#build-palette)
-  - [Apply Palette to Image](#apply-palette-to-image)
-  - [Optional parameters](#optional-parameters)
+  - [Tutorial](#tutorial)
+  - [Build a palette](#build-a-palette)
+  - [Apply a palette to an image](#apply-a-palette-to-an-image)
+  - [Options](#options)
 - [Advanced API](#advanced-api)
-  - [Image Import Sources](#image-import-sources)
-  - [Color Distance](#color-distance)
-  - [Palette Quantizers](#palette-quantizers)
-  - [Image Quantizers](#image-quantizers)
+  - [Image input](#image-input)
+  - [Color distance](#color-distance)
+  - [Palette quantizers](#palette-quantizers)
+  - [Image quantizers (dithering)](#image-quantizers-dithering)
   - [Output](#output)
+  - [Full example in a browser](#full-example-in-a-browser)
 - [Misc API](#misc-api)
-  - [Color Conversion](#color-conversion)
-  - [Structural Similarity](#structural-similarity)
+  - [Color conversion](#color-conversion)
+  - [Structural similarity](#structural-similarity)
 
 # Basic API
 
-## Basic API Tutorial
+Two steps: build a palette from one or more images, then apply it to an image.
+Each step has a sync function and an async one (returns a Promise and reports progress).
 
-### Convert 24 bit PNG to indexed 8 bit
+## Tutorial
+
+### Reduce a PNG to 256 colors (Node.js)
 
 ```ts
+import fs from 'node:fs';
 import { PNG } from 'pngjs';
-import { buildPaletteSync, utils } from 'image-q';
+import { applyPaletteSync, buildPaletteSync, utils } from 'image-q';
 
-// read file
-const { data, width, height } = PNG.sync.read(fs.readFileSync('file.png'));
-const inPointContainer = utils.PointContainer.fromUint8Array(
-  data,
-  width,
-  height,
+// read the file into RGBA pixels
+const png = PNG.sync.read(fs.readFileSync('in.png'));
+const input = utils.PointContainer.fromUint8Array(
+  png.data,
+  png.width,
+  png.height,
 );
 
-// convert
-const palette = buildPaletteSync([inPointContainer]);
-const outPointContainer = applyPaletteSync(inPointContainer, palette);
+// quantize (defaults: 256 colors, wuquant, floyd-steinberg, euclidean-bt709)
+const palette = buildPaletteSync([input]);
+const output = applyPaletteSync(input, palette);
 
-// use outPointContainer.toUint8Array() somehow
+// write the result: the pixels now use only the palette colors (still RGBA)
+png.data = Buffer.from(output.toUint8Array());
+fs.writeFileSync('out.png', PNG.sync.write(png));
 ```
 
-## Build Palette
+## Build a palette
 
-This API allows to Build (quantize) palette using Sample Images, returns [[Palette]] instance.
+Samples the colors of one or more images and returns a `Palette`.
+Several images give one palette shared by all of them.
 
 ### Async
 
 ```ts
-import { buildPalette } from 'image-q'; // or const buildPalette = require('image-q').buildPalette
+import { buildPalette } from 'image-q';
+
 const palette = await buildPalette([pointContainer], {
   colorDistanceFormula: 'euclidean', // optional
   paletteQuantization: 'neuquant', // optional
   colors: 128, // optional
-  onProgress: (progress) => console.log('applyPalette', progress), // optional
+  onProgress: (progress) => console.log('buildPalette', progress), // optional, 0 to 100
 });
 ```
 
 ### Sync
 
 ```ts
-import { buildPaletteSync } from 'image-q'; // or const buildPaletteSync = require('image-q').buildPaletteSync
+import { buildPaletteSync } from 'image-q';
+
 const palette = buildPaletteSync([pointContainer], {
   colorDistanceFormula: 'euclidean', // optional
   paletteQuantization: 'neuquant', // optional
@@ -78,187 +96,158 @@ const palette = buildPaletteSync([pointContainer], {
 });
 ```
 
-> implementation detail: generator is wrapped with setImmediate (polyfilled)
+> The async functions run the work in about 100 steps and let other work (such as page
+> rendering) run between them. Steps are scheduled with `MessageChannel`
+> (`setTimeout(0)` where it is missing).
 
-## Apply Palette to Image
+## Apply a palette to an image
 
-This API applies given [[Palette]] to the [[PointContainer]], returns [[PointContainer]] containing new image.
+Maps every pixel of a `PointContainer` to a palette color (with dithering, by default)
+and returns a new `PointContainer`.
 
-### Async (Promise-based)
+### Async
 
 ```ts
-import { applyPalette } from 'image-q'; // or const applyPalette = require('image-q').applyPalette
+import { applyPalette } from 'image-q';
+
 const outPointContainer = await applyPalette(pointContainer, palette, {
   colorDistanceFormula: 'euclidean', // optional
   imageQuantization: 'floyd-steinberg', // optional
-  onProgress: (progress) => console.log('applyPalette', progress), // optional
+  onProgress: (progress) => console.log('applyPalette', progress), // optional, 0 to 100
 });
 ```
 
 ### Sync
 
 ```ts
-import { applyPaletteSync } from 'image-q'; // or const applyPaletteSync = require('image-q').applyPaletteSync
+import { applyPaletteSync } from 'image-q';
+
 const outPointContainer = applyPaletteSync(pointContainer, palette, {
   colorDistanceFormula: 'euclidean', // optional
   imageQuantization: 'floyd-steinberg', // optional
 });
 ```
 
-## Optional parameters
+## Options
 
-See description of string constants in [Advanced API](#advanced-api) Section
+All options are optional. The classes behind each value are described in the
+[Advanced API](#advanced-api) section.
 
-```ts
-export type ColorDistanceFormula =
-  | 'cie94-textiles'
-  | 'cie94-graphic-arts'
-  | 'ciede2000'
-  | 'color-metric'
-  | 'euclidean'
-  | 'euclidean-bt709-noalpha'
-  | 'euclidean-bt709'
-  | 'manhattan'
-  | 'manhattan-bt709'
-  | 'manhattan-nommyde'
-  | 'pngquant';
-```
+| Option                 | Default             | Values                                                                                                                                                                                                                |
+| :--------------------- | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `colors`               | `256`               | number of palette colors                                                                                                                                                                                              |
+| `colorDistanceFormula` | `'euclidean-bt709'` | `'euclidean'`, `'euclidean-bt709'`, `'euclidean-bt709-noalpha'`, `'manhattan'`, `'manhattan-bt709'`, `'manhattan-nommyde'`, `'cie94-textiles'`, `'cie94-graphic-arts'`, `'ciede2000'`, `'color-metric'`, `'pngquant'` |
+| `paletteQuantization`  | `'wuquant'`         | `'neuquant'`, `'neuquant-float'`, `'rgbquant'`, `'wuquant'`                                                                                                                                                           |
+| `imageQuantization`    | `'floyd-steinberg'` | `'nearest'`, `'riemersma'`, `'floyd-steinberg'`, `'false-floyd-steinberg'`, `'stucki'`, `'atkinson'`, `'jarvis'`, `'burkes'`, `'sierra'`, `'two-sierra'`, `'sierra-lite'`                                             |
+| `onProgress`           |                     | `(progress: number) => void`, async functions only                                                                                                                                                                    |
 
-```ts
-export type PaletteQuantization =
-  'neuquant' | 'neuquant-float' | 'rgbquant' | 'wuquant';
-```
-
-```ts
-export type ImageQuantization =
-  | 'nearest'
-  | 'riemersma'
-  | 'floyd-steinberg'
-  | 'false-floyd-steinberg'
-  | 'stucki'
-  | 'atkinson'
-  | 'jarvis'
-  | 'burkes'
-  | 'sierra'
-  | 'two-sierra'
-  | 'sierra-lite';
-```
-
-## Apply Palette to Image
+The value types are exported as `ColorDistanceFormula`, `PaletteQuantization` and `ImageQuantization`.
 
 # Advanced API
 
-## Image Import Sources
-
-| API                                     | Source                                                                                                   |                         |
-| :-------------------------------------- | -------------------------------------------------------------------------------------------------------- | :---------------------- |
-| **_Canvas related_**                    |                                                                                                          |                         |
-| `fromHTMLCanvasElement` (`image-q/dom`) | [HTMLCanvasElement](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement)                        |                         |
-| [[PointContainer.fromImageData]]        | [ImageData](https://developer.mozilla.org/en-US/docs/Web/API/ImageData)                                  | ctx.getImageData()      |
-| [[PointContainer.fromUint8Array]]       | [Uint8ClampedArray](https://developer.mozilla.org/docs/Web/API/ImageData/data)                           | ctx.getImageData().data |
-| [[PointContainer.fromUint8Array]]       | [deprecated CanvasPixelArray](https://www.w3.org/Bugs/Public/show_bug.cgi?id=12586)                      | ctx.getImageData().data |
-| **_Other_**                             |                                                                                                          |                         |
-| `fromHTMLImageElement` (`image-q/dom`)  | [HTMLImageElement](https://developer.mozilla.org/docs/Web/API/HTMLImageElement)                          |                         |
-| [[PointContainer.fromImageData]]        | [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)                |                         |
-| [[PointContainer.fromUint8Array]]       | [Uint8Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)   |                         |
-| [[PointContainer.fromUint32Array]]      | [Uint32Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) |                         |
-
-Usage:
+Use the classes directly for settings the Basic API does not expose (such as the `RGBQuant`
+method or serpentine scanning in dithering), or to plug in your own algorithm by extending
+`AbstractDistanceCalculator`, `AbstractPaletteQuantizer` or `AbstractImageQuantizer`.
 
 ```ts
-// Browser helpers live in a separate entry point, so the main one has no DOM code
+import * as iq from 'image-q';
+```
+
+## Image input
+
+An image is a `PointContainer` (RGBA pixels plus width and height).
+
+| API                                                   | Input                                                                                                   |
+| :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| `iq.utils.PointContainer.fromUint8Array(data, w, h)`  | RGBA bytes: `Uint8Array`, `Uint8ClampedArray` (`ctx.getImageData().data`), Node.js `Buffer`, `number[]` |
+| `iq.utils.PointContainer.fromUint32Array(data, w, h)` | one `Uint32Array` element per pixel                                                                     |
+| `iq.utils.PointContainer.fromImageData(imageData)`    | anything with `{ width, height, data }`, such as `ImageData` from `ctx.getImageData()`                  |
+| `fromHTMLCanvasElement(canvas)` from `image-q/dom`    | [HTMLCanvasElement](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement)                       |
+| `fromHTMLImageElement(img)` from `image-q/dom`        | [HTMLImageElement](https://developer.mozilla.org/docs/Web/API/HTMLImageElement), loaded                 |
+
+The data must be 4 bytes per pixel (R, G, B, A). Convert RGB or grayscale data to RGBA first.
+
+```ts
+// browser helpers live in a separate entry point, so the main one has no DOM code
 import { fromHTMLCanvasElement } from 'image-q/dom';
 
-const canvas = document.querySelector('#canvas');
+const canvas = document.querySelector('canvas');
 const pointContainer = fromHTMLCanvasElement(canvas);
 ```
 
-## Color Distance
+## Color distance
 
-| API | Description | Originally used by |
-| ------------------------- | :------------------------------------------------------------------------------------------------- | ------------------ | --- |
-| [[Euclidean]] | 1/1/1/1 coefficients | WuQuant |
-| [[EuclideanBT709]] | BT.709 sRGB coefficients | |
-| [[Manhattan]] | 1/1/1/1 coefficients | NeuQuant |
-| [[ManhattanBT709]] | BT.709 sRGB coefficients | |
-| [[CIEDE2000]] | CIEDE2000 (very slow) | |
-| [[CIE94Textiles]] | CIE94 implementation for textiles | |
-| [[CIE94GraphicArts]] | CIE94 implementation for graphic arts | |
-| [[CMetric]] | [see](http://www.compuphase.com/cmetric.htm) | |
-| [[PNGQuant]] | used in PNGQuant tools | |
-| [[EuclideanBT709NoAlpha]] | BT.709 sRGB coefficients | RGBQuant |
-| [[ManhattanNommyde]] | [discussion](https://github.com/igor-bezkrovny/image-quantization/issues/4#issuecomment-234527620) | | |
+How far apart two colors are. Both steps (palette and dithering) take a distance calculator.
 
-Usage:
+| Class (`iq.distance.*`) | Description                                                                                        | Originally used by |
+| :---------------------- | :------------------------------------------------------------------------------------------------- | :----------------- |
+| `Euclidean`             | coefficients 1/1/1/1                                                                               | WuQuant            |
+| `EuclideanBT709`        | BT.709 sRGB coefficients                                                                           |                    |
+| `EuclideanBT709NoAlpha` | BT.709 sRGB coefficients, alpha ignored                                                            | RGBQuant           |
+| `Manhattan`             | coefficients 1/1/1/1                                                                               | NeuQuant           |
+| `ManhattanBT709`        | BT.709 sRGB coefficients                                                                           |                    |
+| `ManhattanNommyde`      | [discussion](https://github.com/igor-bezkrovny/image-quantization/issues/4#issuecomment-234527620) |                    |
+| `CIEDE2000`             | CIEDE2000 (most accurate, very slow)                                                               |                    |
+| `CIE94Textiles`         | CIE94 for textiles                                                                                 |                    |
+| `CIE94GraphicArts`      | CIE94 for graphic arts                                                                             |                    |
+| `CMetric`               | [compuphase "colour metric"](http://www.compuphase.com/cmetric.htm)                                |                    |
+| `PNGQuant`              | the formula used by pngquant                                                                       |                    |
 
 ```ts
-const distanceCalculator = new EuclideanBT709();
+const distanceCalculator = new iq.distance.EuclideanBT709();
+distanceCalculator.calculateNormalized(pointA, pointB); // 0 (same) to 1
 ```
 
-## Palette Quantizers
+## Palette quantizers
 
-| API               | Description                                |
-| ----------------- | :----------------------------------------- |
-| [[NeuQuant]]      | original code ported, integer calculations |
-| [[RGBQuant]]      |                                            |
-| [[WuQuant]]       |                                            |
-| [[NeuQuantFloat]] | floating-point calculations                |
+Build a palette from sampled images.
 
-Usage (sync):
+| Class (`iq.palette.*`)                                           | Description                                        |
+| :--------------------------------------------------------------- | :------------------------------------------------- |
+| `NeuQuant(distance, colors = 256)`                               | neural network, original code ported, integer math |
+| `NeuQuantFloat(distance, colors = 256)`                          | the same with floating-point math                  |
+| `RGBQuant(distance, colors = 256, method = 2)`                   | histogram and hue statistics (RgbQuant.js)         |
+| `WuQuant(distance, colors = 256, significantBitsPerChannel = 5)` | Xiaolin Wu's color quantizer                       |
+
+Sync:
 
 ```ts
-const paletteQuantizer = new WuQuant(distanceCalculator, 256);
+const paletteQuantizer = new iq.palette.WuQuant(distanceCalculator, 256);
 paletteQuantizer.sample(pointContainer1);
-paletteQuantizer.sample(pointContainer2);
+paletteQuantizer.sample(pointContainer2); // optional: one palette for several images
 const palette = paletteQuantizer.quantizeSync();
 ```
 
-Usage (generator):
+Step by step: `quantize()` is a generator. Each step yields `{ progress }`;
+the palette comes with the last one.
 
 ```ts
-// example 1
-const paletteQuantizer = new WuQuant(distanceCalculator, 256);
-paletteQuantizer.sample(pointContainer1);
-paletteQuantizer.sample(pointContainer2);
-const generator = paletteQuantizer.quantize();
 let palette;
-while (true) {
-  // calling to generator.next() may be easily wrapped with setTimeout to make it async
-  const result = generator.next();
-  if (result.done) break;
-  if (result.value.palette) palette = result.palette;
-  console.log(`${result.value.progress}% done`);
+for (const step of paletteQuantizer.quantize()) {
+  if (step.palette) palette = step.palette;
+  console.log(`${step.progress}% done`);
 }
-// example 2
-const paletteQuantizer = new WuQuant(distanceCalculator, 256);
-paletteQuantizer.sample(pointContainer1);
-paletteQuantizer.sample(pointContainer2);
-const palette = Array.from(paletteQuantizer.quantize()).pop().palette;
 ```
 
-## Image Quantizers
+## Image quantizers (dithering)
 
-| API                          | Description                                                     |
-| ---------------------------- | :-------------------------------------------------------------- |
-| [[NearestColor]]             |                                                                 |
-| [[ErrorDiffusionArray]]      | 2 modes of error propagation are supported: `xnview` and `gimp` |
-| - 1. [[FloydSteinberg]]      |                                                                 |
-| - 2. [[FalseFloydSteinberg]] |                                                                 |
-| - 3. [[Stucki]]              |                                                                 |
-| - 4. [[Atkinson]]            |                                                                 |
-| - 5. [[Jarvis]]              |                                                                 |
-| - 6. [[Burkes]]              |                                                                 |
-| - 7. [[Sierra]]              |                                                                 |
-| - 8. [[TwoSierra]]           |                                                                 |
-| - 9. [[SierraLite]]          |                                                                 |
-| [[ErrorDiffusionRiemersma]]  | Hilbert space-filling curve is used                             |
+Apply a palette to an image.
 
-Usage (sync):
+| Class (`iq.image.*`)                                                                                                         | Description                                                                                                        |
+| :--------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `NearestColor(distance)`                                                                                                     | nearest palette color, no dithering                                                                                |
+| `ErrorDiffusionArray(distance, kernel, serpentine = true, minimumColorDistanceToDither = 0, calculateErrorLikeGIMP = false)` | error diffusion with a kernel (below); error is propagated like XnView, or like GIMP with `calculateErrorLikeGIMP` |
+| `ErrorDiffusionRiemersma(distance, errorQueueSize = 16, errorPropagation = 1)`                                               | error diffusion along a Hilbert curve                                                                              |
+
+Kernels, in `iq.image.ErrorDiffusionArrayKernel`: `FloydSteinberg`, `FalseFloydSteinberg`, `Stucki`,
+`Atkinson`, `Jarvis`, `Burkes`, `Sierra`, `TwoSierra`, `SierraLite`.
+
+Sync:
 
 ```ts
-const imageQuantizer = new ErrorDiffusionArray(
+const imageQuantizer = new iq.image.ErrorDiffusionArray(
   distanceCalculator,
-  ErrorDiffusionArrayKernel.Jarvis,
+  iq.image.ErrorDiffusionArrayKernel.Jarvis,
 );
 const outPointContainer = imageQuantizer.quantizeSync(
   inPointContainer,
@@ -266,130 +255,94 @@ const outPointContainer = imageQuantizer.quantizeSync(
 );
 ```
 
-Usage (generator):
+Step by step: `quantize(pointContainer, palette)` is a generator. Each step yields `{ progress }`;
+the result comes with the last one as `pointContainer`.
 
 ```ts
-// example 1
-const imageQuantizer = new ErrorDiffusionArray(
-  distanceCalculator,
-  ErrorDiffusionArrayKernel.Jarvis,
-);
-const generator = imageQuantizer.quantize(inPointContainer, palette);
 let outPointContainer;
-while (true) {
-  // calling to generator.next() may be easily wrapped with setTimeout to make it async
-  const result = generator.next();
-  if (result.done) break;
-  if (result.value.pointContainer) outPointContainer = result.pointContainer;
-  console.log(`${result.value.progress}% done`);
+for (const step of imageQuantizer.quantize(inPointContainer, palette)) {
+  if (step.pointContainer) outPointContainer = step.pointContainer;
+  console.log(`${step.progress}% done`);
 }
-// example 2
-const imageQuantizer = new ErrorDiffusionArray(
-  distanceCalculator,
-  ErrorDiffusionArrayKernel.Jarvis,
-);
-const outPointContainer = Array.from(
-  imageQuantizer.quantize(inPointContainer, palette),
-).pop().pointContainer;
 ```
 
 ## Output
 
-| API                              | Description                                                                                              |
-| -------------------------------- | :------------------------------------------------------------------------------------------------------- |
-| [[PointContainer.toUint8Array]]  | [Uint8Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)   |
-| [[PointContainer.toUint32Array]] | [Uint32Array](https://developer.mozilla.org/pl/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) |
+| API                              | Returns                                                      |
+| :------------------------------- | :----------------------------------------------------------- |
+| `pointContainer.toUint8Array()`  | RGBA bytes (`Uint8Array`), 4 per pixel                       |
+| `pointContainer.toUint32Array()` | one `Uint32Array` element per pixel                          |
+| `palette.getPointContainer()`    | the palette colors as a `PointContainer` (one row of pixels) |
 
-Usage:
+The output is RGBA with only the palette colors. To save an indexed image (PNG-8, GIF), use an
+encoder that takes a palette.
 
 ```ts
-// write PNG using pngjs
-png.data = outPointContainer.toUint8Array();
-fs.writeFileSync('filename.png', PNG.sync.write(png));
+// draw the result on a canvas
+const imageData = new ImageData(
+  new Uint8ClampedArray(outPointContainer.toUint8Array()),
+  outPointContainer.getWidth(),
+  outPointContainer.getHeight(),
+);
+canvas.getContext('2d').putImageData(imageData, 0, 0);
 ```
 
-# Advanced API Usage
+## Full example in a browser
 
-## Load Image (simple example)
+```ts
+import * as iq from 'image-q';
+import { fromHTMLImageElement } from 'image-q/dom';
 
-```javascript
-var img = document.createElement("img");
-img.onload = function() {
-	// image is loaded, here should be all code utilizing image
-	...
-}
-img.src = "http://pixabay.com/static/uploads/photo/2012/04/11/11/32/letter-a-27580_640.png"
+const img = new Image();
+img.src = 'image.png'; // same origin, or a CORS-enabled image: canvas cannot read other images
+await img.decode();
+
+const pointContainer = fromHTMLImageElement(img);
+
+// palette
+const distanceCalculator = new iq.distance.Euclidean();
+const paletteQuantizer = new iq.palette.RGBQuant(distanceCalculator, 256);
+paletteQuantizer.sample(pointContainer); // sample more images for a shared palette
+const palette = paletteQuantizer.quantizeSync();
+
+// apply it
+const imageQuantizer = new iq.image.NearestColor(distanceCalculator);
+const result = imageQuantizer.quantizeSync(pointContainer, palette);
+
+const rgba = result.toUint8Array();
 ```
 
-## Generate Palette
-
-```javascript
-// desired colors number
-var targetColors = 256;
-
-// create pointContainer and fill it with image
-// (fromHTMLImageElement is imported from 'image-q/dom')
-var pointContainer = fromHTMLImageElement(img);
-
-// create chosen distance calculator (see classes inherited from `iq.distance.AbstractDistanceCalculator`)
-var distanceCalculator = new iq.distance.Euclidean();
-
-// create chosen palette quantizer (see classes implementing `iq.palette.AbstractPaletteQuantizer`)
-var paletteQuantizer = new iq.palette.RGBQuant(distanceCalculator, targetColors);
-
-// feed out pointContainer filled with image to paletteQuantizer
-paletteQuantizer.sample(pointContainer);
-
-... (you may sample more than one image to create mutual palette)
-
-// take generated palette
-var palette = paletteQuantizer.quantizeSync();
-```
-
-## Apply Palette to Image (Image Dithering)
-
-```javascript
-// create image quantizer (see classes implementing `iq.image.AbstractImageQuantizer`)
-var imageQuantizer = new iq.image.NearestColor(distanceCalculator);
-
-// apply palette to image
-var resultPointContainer = imageQuantizer.quantizeSync(pointContainer, palette);
-```
-
-You may work with resultPointContainer directly or you may convert it to `Uint8Array`/`Uint32Array`
-
-```javascript
-var uint8array = resultPointContainer.toUint8Array();
-```
-
-> please also refer to [tests](tests/samples/utils.ts)
+More examples: the [sample tests](https://github.com/Nanohatan/img-quantization-mochi/blob/main/tests/samples/utils.ts)
+and the [demo](https://nanohatan.github.io/img-quantization-mochi/demo/).
 
 # Misc API
 
-## Color Conversion
+## Color conversion
 
-| API         | Description              |
-| ----------- | :----------------------- |
-| [[lab2rgb]] | CIE L\*a\*b\* => CIE RGB |
-| [[lab2xyz]] | CIE L\*a\*b\* => CIE XYZ |
-| [[rgb2hsl]] | CIE RGB => HSL           |
-| [[rgb2lab]] | CIE RGB => CIE L\*a\*b\* |
-| [[rgb2xyz]] | CIE RGB => CIE XYZ       |
-| [[xyz2lab]] | CIE XYZ => CIE L\*a\*b\* |
-| [[xyz2rgb]] | CIE XYZ => CIE RGB       |
+Functions in `iq.conversion`:
 
-https://wolfcrow.com/blog/what-is-the-difference-between-cie-lab-cie-rgb-cie-xyy-and-cie-xyz/
+| Function  | Conversion              |
+| :-------- | :---------------------- |
+| `lab2rgb` | CIE L\*a\*b\* → RGB     |
+| `lab2xyz` | CIE L\*a\*b\* → CIE XYZ |
+| `rgb2hsl` | RGB → HSL               |
+| `rgb2lab` | RGB → CIE L\*a\*b\*     |
+| `rgb2xyz` | RGB → CIE XYZ           |
+| `xyz2lab` | CIE XYZ → CIE L\*a\*b\* |
+| `xyz2rgb` | CIE XYZ → RGB           |
 
-## Structural Similarity
+Background: [CIE Lab, CIE RGB, CIE xyY and CIE XYZ](https://wolfcrow.com/blog/what-is-the-difference-between-cie-lab-cie-rgb-cie-xyy-and-cie-xyz/)
 
-- [[ssim]] - https://en.wikipedia.org/wiki/Structural_similarity
+## Structural similarity
 
-  Usage:
+`iq.quality.ssim(a, b)` compares two images of the same size
+([SSIM](https://en.wikipedia.org/wiki/Structural_similarity)). Useful to measure how close the
+quantized image is to the original.
 
-  ```ts
-  const similarity = ssim(pointContainer1, pointContainer2);
-  ```
+```ts
+const similarity = iq.quality.ssim(originalPointContainer, outPointContainer);
+```
 
-Have fun! Any problems or queries let me know!
+---
 
--- Igor
+Library and original documentation by Igor Bezkrovnyi.
