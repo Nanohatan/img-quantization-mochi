@@ -1,300 +1,102 @@
-## image-q
+# img-quantization-mochi
 
-> **This is a personal fork of [ibezkrovnyi/image-quantization](https://github.com/ibezkrovnyi/image-quantization) (`image-q`).**
-> I'm updating its tooling and dependencies to my own preferences
-> (current Node/pnpm/TypeScript, fewer dependencies). The quantization
-> algorithms are unchanged and covered by the original snapshot tests.
->
-> - Demo: https://nanohatan.github.io/img-quantization-mochi/demo/
-> - Changes in this fork: [CHANGELOG.md](CHANGELOG.md)
-> - Not published to npm. `npm install image-q` installs the upstream package.
-> - All credit for the library goes to the original author. See [LICENSE](LICENSE).
+> **A personal fork of [ibezkrovnyi/image-quantization](https://github.com/ibezkrovnyi/image-quantization) (`image-q`).**
+> I'm updating its tooling and dependencies to my own preferences (current Node/pnpm/TypeScript,
+> fewer dependencies) and cleaning up the API. The quantization algorithms are unchanged and
+> covered by the original snapshot tests. All credit for the library goes to the original author.
 
-Complete Image Quantization Library in **TypeScript** _(MIT License)_
+[![API docs](https://img.shields.io/badge/API-docs-blue.svg)](https://nanohatan.github.io/img-quantization-mochi/)
+[![Demo](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://nanohatan.github.io/img-quantization-mochi/demo/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![GitHub](https://img.shields.io/badge/github-.com-brightgreen.svg)](https://github.com/Nanohatan/img-quantization-mochi)
-[![NPM](https://badge.fury.io/js/image-q.svg)](https://www.npmjs.com/package/image-q)
-[![API)](https://img.shields.io/badge/API-Available-blue.svg)](https://nanohatan.github.io/img-quantization-mochi/)
-[![NPM License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+Reduce the number of colors in an image, with alpha support, in TypeScript: RGBQuant, NeuQuant
+and Xiaolin Wu's palette quantizers, 11 color distance formulas (Euclidean, Manhattan, CIEDE2000,
+CIE94, …) and error-diffusion dithering.
 
 ![quantization](quantization.png)
 
-## demo
+- [API documentation](https://nanohatan.github.io/img-quantization-mochi/)
+- [Demo](https://nanohatan.github.io/img-quantization-mochi/demo/): try it with your own images in the browser
+- [Changelog](CHANGELOG.md): changes in this fork, with a migration guide from `image-q` 4.x
+
+## Status
+
+- **Not published to npm yet.** The package is still named `image-q` inside this repository;
+  `npm install image-q` installs the **upstream** package, whose API differs (see the changelog).
+  It will be published under a new name.
+- Current version: 0.2.0 (git tags and GitHub releases only).
+
+## Features
+
+- **Basic API**: four functions, sync and Promise-based (with progress)
+- **Advanced API**: the classes themselves, sync and generator-based (step by step)
+- **Palette quantizers**: `NeuQuant` (integer, as in the original), `NeuQuantFloat`, `RGBQuant`, `WuQuant`
+- **Dithering**: `NearestColor` (none), `ErrorDiffusionArray` with 9 kernels (Floyd–Steinberg,
+  False Floyd–Steinberg, Stucki, Atkinson, Jarvis, Burkes, Sierra, Two-Sierra, Sierra Lite),
+  `ErrorDiffusionRiemersma` (Hilbert curve)
+- **Color distance**: `Euclidean`, `EuclideanBT709`, `EuclideanBT709NoAlpha`, `Manhattan`,
+  `ManhattanBT709`, `ManhattanNommyde`, `CIEDE2000`, `CIE94Textiles`, `CIE94GraphicArts`,
+  `CMetric`, `PNGQuant`
+- **Extras**: color space conversion (RGB, HSL, XYZ, L\*a\*b\*), SSIM image similarity
+
+## Requirements
+
+- **ES modules only** (ES2022), with type declarations.
+- **Node.js 20.19+ / 22.12+** to `import` it, or to `require()` it from CommonJS (`require(esm)`).
+- **Browsers**: current Chrome, Edge, Firefox and Safari, through a bundler (Vite, webpack, …)
+  or native ES modules.
+- **No runtime dependencies.**
+
+image-q works on RGBA pixels: it does not read or write image files. Decode and encode them
+with the browser (`<img>`, canvas) or a library such as `pngjs` or `sharp`.
+
+## Usage
+
+```ts
+import { applyPaletteSync, buildPaletteSync, utils } from 'image-q';
+
+// RGBA pixels, 4 bytes per pixel (e.g. canvas ImageData.data, or a decoded PNG)
+const input = utils.PointContainer.fromUint8Array(rgba, width, height);
+
+const palette = buildPaletteSync([input], { colors: 16 });
+const output = applyPaletteSync(input, palette, {
+  imageQuantization: 'atkinson',
+});
+
+const result = output.toUint8Array(); // RGBA, using only the 16 palette colors
 ```
+
+In a browser, read pixels straight from an image or a canvas with the `image-q/dom` entry point:
+
+```ts
+import { fromHTMLImageElement } from 'image-q/dom';
+
+const input = fromHTMLImageElement(img); // a loaded <img>
+```
+
+Options, async versions, the classes and more examples: see the
+[API documentation](https://nanohatan.github.io/img-quantization-mochi/).
+
+## Development
+
+The toolchain runs in Docker, so nothing is installed on the host.
+
+```sh
+# tests (jest + snapshots), build, import tests against the packed tarball, API docs
+sh docker/test-node26.sh
+
+# run the demo at http://localhost:8080
 docker build -f docker/node26-pnpm12.Dockerfile --target test -t iq-node26 .
 docker run --rm -p 8080:8080 iq-node26 sh -c "pnpm build && pnpm --filter image-q-demo start"
 ```
 
-## Table of Contents
-
-- [<span style="color: red">API Documentation and Usage</span>](https://nanohatan.github.io/img-quantization-mochi/)
-- [Introduction](#introduction)
-- [Features](#features)
-- [Todo](#todo)
-- [Breaking changes](#breaking-changes)
-- [Changelog](#changelog)
-- [Credits](#credits)
-- [References](#references)
-- [License](#license)
-
-## Introduction
-
-Image Color Number Reduction with alpha support using RGBQuant/NeuQuant/Xiaolin Wu's algorithms and Euclidean/Manhattan/CIEDE2000 color distance formulas in TypeScript
-
-## Features
-
-1. Platforms supported
-
-   - Browser (Chrome 7.0+, FireFox 4.0+, IE 10+, Opera 11.6+, Safari 5.1+)
-   - Node.js 6.0+
-
-2. API
-   - Basic API: sync and promise-based async
-   - Advanced API: sync and generator-based
-3. Builds
-
-   - `dist/index.js` - ES modules only (ES2022). CommonJS code can `require()` it on Node.js 20.19+ / 22.12+
-
-4. Import
-   - `HTMLImageElement`
-   - `HTMLCanvasElement`
-   - `NodeCanvas`
-   - `ImageData`
-   - `Array`
-   - `CanvasPixelArray`
-   - `Uint8Array`
-   - `Uint32Array`
-5. Color Distance
-
-   - `Euclidean` - 1/1/1/1 coefficients (originally used in Xiaolin Wu's Quantizer **WuQuant**)
-   - `EuclideanBT709NoAlpha` - BT.709 sRGB coefficients (originally used in **RGBQuant**)
-   - `EuclideanBT709` BT.709 sRGB coefficients + alpha support
-   - `Manhattan` - 1/1/1/1 coefficients (originally used in **NeuQuant**)
-   - `ManhattanBT709` - BT.709 sRGB coefficients
-   - `ManhattanNommyde` - see https://github.com/igor-bezkrovny/image-quantization/issues/4#issuecomment-234527620
-   - `CIEDE2000` - CIEDE2000 (very slow)
-   - `CIE94Textiles` - CIE94 implementation for textiles
-   - `CIE94GraphicArts` - CIE94 implementation for graphic arts
-   - `CMetric` - see http://www.compuphase.com/cmetric.htm
-   - `PNGQuant` - used in pngQuant tool
-
-6. Palette Quantizers
-   - `NeuQuant` (original code ported, integer calculations)
-   - `NeuQuantFloat` (floating-point calculations)
-   - `RGBQuant`
-   - `WuQuant`
-7. Image Quantizers
-
-   - `NearestColor`
-   - `ErrorDiffusionArray` - two modes of error propagation are supported: `xnview` and `gimp`
-     1. `FloydSteinberg`
-     2. `FalseFloydSteinberg`
-     3. `Stucki`
-     4. `Atkinson`
-     5. `Jarvis`
-     6. `Burkes`
-     7. `Sierra`
-     8. `TwoSierra`
-     9. `SierraLite`
-   - `ErrorDiffusionRiemersma` - Hilbert space-filling curve is used
-
-8. Output
-   - `Uint32Array`
-   - `Uint8Array`
-
-## Include `image-q` library into your project
-
-##### ES6 module
-
-```javascript
-// will import ESM (ESNext) or UMD version depending on your bundler/node
-import * as iq from 'image-q';
-```
-
-##### CommonJS
-
-```javascript
-var iq = require('image-q');
-```
-
-##### As a global variable (Browser)
-
-```html
-<script
-  src="<path-to image-q/dist/umd/image-q.js>"
-  type="text/javascript"
-  charset="utf-8"
-></script>
-```
-
-## How to use
-
-Please refer to [API Documentation and Usage](https://nanohatan.github.io/img-quantization-mochi/)
-
-## Breaking changes
-
-#### 2.1.1
-
-    + PaletteQuantizer#quantize => PaletteQuantizer#quantizeSync
-    + ImageQuantizer#quantize => ImageQuantizer#quantizeSync
-
-#### 2.0.1 - 2.0.4 (2018-02-22)
-
-    + EuclideanRgbQuantWOAlpha => EuclideanBT709NoAlpha
-    + EuclideanRgbQuantWithAlpha => EuclideanBT709
-    	+ ManhattanSRGB => ManhattanBT709
-    	+ IImageDitherer => AbstractImageQuantizer
-    	+ IPaletteQuantizer => AbstractPaletteQuantizer
-    	+ PointContainer.fromNodeCanvas => PointContainer.fromHTMLCanvasElement
-    	+ PointContainer.fromArray => PointContainer.fromUint8Array
-    + PointContainer.fromBuffer (Node.js, new)
-    	+ CMETRIC => CMetric
-    	+ PNGQUANT => PNGQuant
-    	+ SSIM Class => ssim function
-
-## TODO
-
-1. ~~notification about progress~~
-2. ~~riemersma dithering~~
-3. ordered dithering <-- is there anyone who needs it?
-4. readme update, more examples
-5. demo update (latest image-q npm version should be used in demo)
-
-## Changelog
-
-##### 4.0.0
-
-    + Test cases for different types of imports and requres added
-
-##### 4.0.0-alpha
-
-    + Try to solve exported bundle types problem. 'umd' bundle removed.
-
-##### 3.0.8
-
-    + Test case for issue #95 added
-
-##### 3.0.7
-
-    + Fixes #96: Fix minimumColorDistanceToDither (PR #97 by @pixelplanetdev)
-
-##### 3.0.6
-
-    + Fixes #95: "Always empty result in certain webpack / babel configs" (PR #98)
-
-##### 3.0.4
-
-    + Fixes issue "Module not found: Can't resolve 'core-js/fn/set-immediate' in ..."
-
-##### 3.0.0
-
-    + pnpm monorepo, esbuild for faster builds, typescript upgraded
-
-##### 2.1.1
-
-    + Basic (Simple) API implemented
-    + see breaking changes
-
-##### 2.0.5 (2018-02-23)
-
-    + @types/node moved to 'dependencies'
-
-##### 2.0.4 (2018-02-23)
-
-    + documentation added
-    + some refactorings/renames, see breaking changes
-
-##### 2.0.3 (2018-02-22)
-
-    + circular dependency removed
-
-##### 2.0.2 (2018-02-22)
-
-    + readme updated
-
-##### 2.0.1 (2018-02-22)
-
-    + progress tracking api (using es6 generators) added
-    + strinct lint rules (+code cleanup/renames)
-    + rollup (3 different versions - umd, cjs, esm + source maps + d.ts)
-    + latest TypeScript
-    + jest
-    + snapshot tests
-    + coverage (+coveralls)
-    + greenkeeper
-
-##### 1.1.1 (2016-08-28)
-
-    + CIEDE2000 - incorrect calculation fixed
-    + CIEDE2000 - alpha channel now has only 25% impact on color distance instead of 66%
-    + CIE94 - added 2 types (textiles and graphics art) according to spec
-    + CIE94 - alpha support added
-    + rgb2xyz, lab2xyz, xyz2rgb, xyz2lab - gamma correction
-    + lab2xyz, xyz2lab - refY should be 100 (1.00000) instead of 10 (0.10000)
-    + manhattan with new (Nommyde) coefficients added
-    + mocha tests added
-    + webpack integration
-    + image-q is now UMD module
-    + travis-ci integration
-    + typescript 2.0
-    + indentation with 4 spaces
-
-##### 0.1.4 (2015-06-24)
-
-    + Refactoring
-    + Riemersma dithering added (Hilbert Curve)
-    + Readme.md updated
-    + build.cmd updated
-
-##### 0.1.3 (2015-06-16)
-
-    + NeuQuant is fixed (again) according to original Anthony Dekker source code (all values should be integer)
-    + Error Diffusion Dithering is now calculates error like XNVIEW
-    + Refactoring
-
-##### 0.1.2 (2015-06-16)
-
-    + Documentation generation fixed
-    + File name case problem fixed
-
-##### 0.1.1 (2015-06-16)
-
-    + Auto-generated documentation added
-    + Refactoring
-
-##### 0.1.0 (2015-06-16)
-
-    + Code cleanup, removed unnecessary files
-
-##### 0.0.5 (2015-06-16)
-
-    + PNGQuant color distance added, need to check its quality
-    + CIEDE2000 and CIE94 fixed for use in NeuQuant
-    + NeuQuant is fixed according to original Anthony Dekker source code (all values should be integer)
-    + Code refactoring and cleanup
-    * We have some slowdown because of red/green/blue/alpha normalization according to white point per each calculateRaw/calculateNormalized call
-
-##### 0.0.4 (2015-06-15)
-
-    + CIEDE2000 color distance equation optimized (original CIEDE2000 equation is available as class `CIEDE2000_Original`)
-
-##### 0.0.3b (2015-06-11)
-
-    + CMetric color distance fixed
-
-##### 0.0.3a (2015-06-11)
-
-    + Cleanup
-    + Draft of CMetric color distance added
-
-##### 0.0.2 (2015-06-10)
-
-    + rgb2xyz & xyz2lab fixed. CIEDE2000 works much better now.
-    + CIE94 distance formula added. More investigation is needed.
-
-##### 0.0.1
-
-    + Initial
+| Path                       | What                                                                     |
+| :------------------------- | :----------------------------------------------------------------------- |
+| `src/`, `tests/`           | the library and its tests                                                |
+| `packages/demo/`           | browser demo, plain HTML/DOM (published on GitHub Pages)                 |
+| `packages/test-cases/`     | loads the packed package from Node.js (ESM and `require`), Vite, webpack |
+| `packages/usage-examples/` | Node.js examples                                                         |
+| `docker/`                  | the Docker environment and the test script                               |
 
 ## Credits
 
@@ -364,4 +166,5 @@ Thanks to Leon Sorokin for information share and his original RGBQuant!
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Copyright (c) 2015 Igor Bezkrovnyi. The ported algorithms keep their own
+notices; see [LICENSE](LICENSE).
