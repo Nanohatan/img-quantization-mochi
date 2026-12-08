@@ -97,6 +97,12 @@ export class WuColorCube {
   alphaMaximum!: number;
 }
 
+/** Options of {@link WuQuant}. */
+export interface WuQuantOptions {
+  /** Bits per channel used for the color histogram (default `5`); more is finer and slower. */
+  significantBitsPerChannel?: number;
+}
+
 export class WuQuant extends AbstractPaletteQuantizer {
   private static readonly _alpha = 3;
   private static readonly _red = 2;
@@ -132,7 +138,7 @@ export class WuQuant extends AbstractPaletteQuantizer {
   constructor(
     colorDistanceCalculator: AbstractDistanceCalculator,
     colors = 256,
-    significantBitsPerChannel = 5,
+    { significantBitsPerChannel = 5 }: WuQuantOptions = {},
   ) {
     super();
     this._distance = colorDistanceCalculator;

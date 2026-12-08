@@ -32,6 +32,14 @@ import { Palette } from '../utils/palette.js';
 import { Point } from '../utils/point.js';
 import { inRange0to255Rounded } from '../utils/arithmetic.js';
 
+/** Options of {@link ErrorDiffusionRiemersma}. */
+export interface ErrorDiffusionRiemersmaOptions {
+  /** How many recent errors are remembered along the curve (default `16`). */
+  errorQueueSize?: number;
+  /** How much of the error is carried on, `0` to `1` (default `1`). */
+  errorPropagation?: number;
+}
+
 export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
   private _distance: AbstractDistanceCalculator;
   private _weights: number[];
@@ -39,8 +47,10 @@ export class ErrorDiffusionRiemersma extends AbstractImageQuantizer {
 
   constructor(
     colorDistanceCalculator: AbstractDistanceCalculator,
-    errorQueueSize = 16,
-    errorPropagation = 1,
+    {
+      errorQueueSize = 16,
+      errorPropagation = 1,
+    }: ErrorDiffusionRiemersmaOptions = {},
   ) {
     super();
     this._distance = colorDistanceCalculator;

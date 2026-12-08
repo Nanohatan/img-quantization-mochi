@@ -9,6 +9,8 @@ export { AbstractPaletteQuantizer } from './paletteQuantizer.js';
 export { NeuQuant } from './neuquant/neuquant.js';
 export { NeuQuantFloat } from './neuquant/neuquantFloat.js';
 export { RGBQuant } from './rgbquant/rgbquant.js';
+export type { RGBQuantOptions } from './rgbquant/rgbquant.js';
 export { ColorHistogram } from './rgbquant/colorHistogram.js';
 export { WuQuant, WuColorCube } from './wu/wuQuant.js';
+export type { WuQuantOptions } from './wu/wuQuant.js';
 export { PaletteQuantizerYieldValue } from './paletteQuantizerYieldValue.js';

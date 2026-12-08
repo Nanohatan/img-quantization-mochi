@@ -31,6 +31,16 @@ export const ErrorDiffusionArrayKernel = {
 export type ErrorDiffusionArrayKernel =
   (typeof ErrorDiffusionArrayKernel)[keyof typeof ErrorDiffusionArrayKernel];
 
+/** Options of {@link ErrorDiffusionArray}. */
+export interface ErrorDiffusionArrayOptions {
+  /** Scan rows left to right, then right to left (default `true`). */
+  serpentine?: boolean;
+  /** Pixels closer than this (normalized distance) to their palette color are not dithered (default `0`). */
+  minimumColorDistanceToDither?: number;
+  /** Propagate the error like GIMP (`true`) or like XnView (default `false`). */
+  calculateErrorLikeGIMP?: boolean;
+}
+
 // http://www.tannerhelland.com/4660/dithering-eleven-algorithms-source-code/
 export class ErrorDiffusionArray extends AbstractImageQuantizer {
   private _minColorDistance: number;
@@ -44,9 +54,11 @@ export class ErrorDiffusionArray extends AbstractImageQuantizer {
   constructor(
     colorDistanceCalculator: AbstractDistanceCalculator,
     kernel: ErrorDiffusionArrayKernel,
-    serpentine = true,
-    minimumColorDistanceToDither = 0,
-    calculateErrorLikeGIMP = false,
+    {
+      serpentine = true,
+      minimumColorDistanceToDither = 0,
+      calculateErrorLikeGIMP = false,
+    }: ErrorDiffusionArrayOptions = {},
   ) {
     super();
     this._setKernel(kernel);

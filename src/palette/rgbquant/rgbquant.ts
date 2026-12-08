@@ -35,6 +35,16 @@ class RemovedColor {
   }
 }
 
+/** Options of {@link RGBQuant}. */
+export interface RGBQuantOptions {
+  /**
+   * How the color histogram is built (default `2`):
+   * `1` = the most frequent colors of the whole image,
+   * `2` = frequent colors per subregion of the image.
+   */
+  method?: 1 | 2;
+}
+
 // TODO: make input/output image and input/output palettes with instances of class Point only!
 export class RGBQuant extends AbstractPaletteQuantizer {
   // desired final palette size
@@ -53,7 +63,7 @@ export class RGBQuant extends AbstractPaletteQuantizer {
   constructor(
     colorDistanceCalculator: AbstractDistanceCalculator,
     colors = 256,
-    method = 2,
+    { method = 2 }: RGBQuantOptions = {},
   ) {
     super();
     this._distance = colorDistanceCalculator;

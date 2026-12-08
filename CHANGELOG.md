@@ -6,6 +6,24 @@ For the history of the original `image-q` (up to 4.0.0), see
 
 The quantization algorithms are unchanged: the original snapshot tests still pass.
 
+## Unreleased
+
+### Breaking changes
+
+- **Optional constructor arguments are now an options object.** Required arguments stay
+  positional (the distance calculator, the kernel, the number of colors).
+
+  | Before                                                                  | After                                                                                                      |
+  | :---------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+  | `new ErrorDiffusionArray(d, kernel, serpentine, minDistance, likeGIMP)` | `new ErrorDiffusionArray(d, kernel, { serpentine, minimumColorDistanceToDither, calculateErrorLikeGIMP })` |
+  | `new ErrorDiffusionRiemersma(d, errorQueueSize, errorPropagation)`      | `new ErrorDiffusionRiemersma(d, { errorQueueSize, errorPropagation })`                                     |
+  | `new RGBQuant(d, colors, method)`                                       | `new RGBQuant(d, colors, { method })`                                                                      |
+  | `new WuQuant(d, colors, significantBitsPerChannel)`                     | `new WuQuant(d, colors, { significantBitsPerChannel })`                                                    |
+
+  Calls that use only the required arguments do not change. The option types are exported
+  (`ErrorDiffusionArrayOptions`, `ErrorDiffusionRiemersmaOptions`, `RGBQuantOptions`,
+  `WuQuantOptions`).
+
 ## 0.2.0
 
 Breaking release: modern runtimes only, ES modules only, a cleaner API.

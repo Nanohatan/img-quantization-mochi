@@ -202,12 +202,12 @@ distanceCalculator.calculateNormalized(pointA, pointB); // 0 (same) to 1
 
 Build a palette from sampled images.
 
-| Class (`iq.palette.*`)                                           | Description                                        |
-| :--------------------------------------------------------------- | :------------------------------------------------- |
-| `NeuQuant(distance, colors = 256)`                               | neural network, original code ported, integer math |
-| `NeuQuantFloat(distance, colors = 256)`                          | the same with floating-point math                  |
-| `RGBQuant(distance, colors = 256, method = 2)`                   | histogram and hue statistics (RgbQuant.js)         |
-| `WuQuant(distance, colors = 256, significantBitsPerChannel = 5)` | Xiaolin Wu's color quantizer                       |
+| Class (`iq.palette.*`)                                               | Description                                        |
+| :------------------------------------------------------------------- | :------------------------------------------------- |
+| `NeuQuant(distance, colors = 256)`                                   | neural network, original code ported, integer math |
+| `NeuQuantFloat(distance, colors = 256)`                              | the same with floating-point math                  |
+| `RGBQuant(distance, colors = 256, { method = 2 })`                   | histogram and hue statistics (RgbQuant.js)         |
+| `WuQuant(distance, colors = 256, { significantBitsPerChannel = 5 })` | Xiaolin Wu's color quantizer                       |
 
 Sync:
 
@@ -233,11 +233,23 @@ for (const step of paletteQuantizer.quantize()) {
 
 Apply a palette to an image.
 
-| Class (`iq.image.*`)                                                                                                         | Description                                                                                                        |
-| :--------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| `NearestColor(distance)`                                                                                                     | nearest palette color, no dithering                                                                                |
-| `ErrorDiffusionArray(distance, kernel, serpentine = true, minimumColorDistanceToDither = 0, calculateErrorLikeGIMP = false)` | error diffusion with a kernel (below); error is propagated like XnView, or like GIMP with `calculateErrorLikeGIMP` |
-| `ErrorDiffusionRiemersma(distance, errorQueueSize = 16, errorPropagation = 1)`                                               | error diffusion along a Hilbert curve                                                                              |
+| Class (`iq.image.*`)                                                                                                             | Description                                                                                                        |
+| :------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `NearestColor(distance)`                                                                                                         | nearest palette color, no dithering                                                                                |
+| `ErrorDiffusionArray(distance, kernel, { serpentine = true, minimumColorDistanceToDither = 0, calculateErrorLikeGIMP = false })` | error diffusion with a kernel (below); error is propagated like XnView, or like GIMP with `calculateErrorLikeGIMP` |
+| `ErrorDiffusionRiemersma(distance, { errorQueueSize = 16, errorPropagation = 1 })`                                               | error diffusion along a Hilbert curve                                                                              |
+
+Optional settings are passed as an options object; leave out the ones you keep at their defaults:
+
+```ts
+new iq.image.ErrorDiffusionArray(distanceCalculator, kernel, {
+  calculateErrorLikeGIMP: true,
+});
+new iq.palette.RGBQuant(distanceCalculator, 256, { method: 1 });
+```
+
+The option types are exported: `ErrorDiffusionArrayOptions`, `ErrorDiffusionRiemersmaOptions`,
+`RGBQuantOptions` and `WuQuantOptions`.
 
 Kernels, in `iq.image.ErrorDiffusionArrayKernel`: `FloydSteinberg`, `FalseFloydSteinberg`, `Stucki`,
 `Atkinson`, `Jarvis`, `Burkes`, `Sierra`, `TwoSierra`, `SierraLite`.

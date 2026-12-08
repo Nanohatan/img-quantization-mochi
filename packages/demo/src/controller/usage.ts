@@ -136,9 +136,6 @@ export class QuantizationUsage {
         imageQuantizer = new iq.image.ErrorDiffusionArray(
           distance,
           optionImageDithering,
-          true,
-          0,
-          false,
         );
       }
 

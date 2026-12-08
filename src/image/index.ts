@@ -10,4 +10,6 @@ export { AbstractImageQuantizer } from './imageQuantizer.js';
 export { ImageQuantizerYieldValue } from './imageQuantizerYieldValue.js';
 export { NearestColor } from './nearestColor.js';
 export { ErrorDiffusionArray, ErrorDiffusionArrayKernel } from './array.js';
+export type { ErrorDiffusionArrayOptions } from './array.js';
 export { ErrorDiffusionRiemersma } from './riemersma.js';
+export type { ErrorDiffusionRiemersmaOptions } from './riemersma.js';
