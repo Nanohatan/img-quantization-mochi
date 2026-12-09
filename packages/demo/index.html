@@ -3,30 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>img-quantization-mochi demo</title>
     <link rel="stylesheet" href="style.css" />
     <script src="dist/app.js" defer></script>
   </head>
   <body>
-    <header>
-      <h1>img-quantization-mochi demo</h1>
-      <p>
-        Pick a sample image or use your own, choose the options, and compare the
-        result. Images and quantization stay in your browser (nothing is
-        uploaded). Fork of
-        <a href="https://github.com/ibezkrovnyi/image-quantization"
-          >ibezkrovnyi/image-quantization</a
+    <header class="topbar">
+      <div class="brand">
+        <h1>img-quantization-mochi</h1>
+        <span class="badge">demo</span>
+      </div>
+      <nav>
+        <a href="https://nanohatan.github.io/img-quantization-mochi/"
+          >API docs</a
         >
-        &middot;
-        <a href="https://github.com/Nanohatan/img-quantization-mochi">source</a>
-      </p>
+        <a href="https://github.com/Nanohatan/img-quantization-mochi">GitHub</a>
+      </nav>
     </header>
 
-    <main>
-      <aside>
+    <main class="layout">
+      <section class="panel settings" aria-label="Settings">
         <form id="options">
-          <label>
-            Colors
+          <h2>Settings</h2>
+          <label class="field">
+            <span>Colors</span>
             <select name="colors">
               <option>2</option>
               <option>4</option>
@@ -40,103 +41,109 @@
               <option>8192</option>
             </select>
           </label>
-          <label>
-            Color distance equation
+          <label class="field">
+            <span>Palette</span>
+            <select name="palette">
+              <option value="1" selected>NeuQuant (integer)</option>
+              <option value="4">NeuQuant (floating point)</option>
+              <option value="2">RGBQuant</option>
+              <option value="3">WuQuant</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Dithering</span>
+            <select name="image">
+              <option value="1" selected>None (nearest color)</option>
+              <option value="2">Floyd–Steinberg</option>
+              <option value="3">False Floyd–Steinberg</option>
+              <option value="4">Stucki</option>
+              <option value="5">Atkinson</option>
+              <option value="6">Jarvis</option>
+              <option value="7">Burkes</option>
+              <option value="8">Sierra</option>
+              <option value="9">Two-row Sierra</option>
+              <option value="10">Sierra Lite</option>
+              <option value="11">Riemersma (Hilbert curve)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Color distance</span>
             <select name="distance">
               <option value="1">Euclidean</option>
+              <option value="7">Euclidean BT.709</option>
+              <option value="6">Euclidean BT.709, no alpha</option>
               <option value="2" selected>Manhattan</option>
-              <option value="3">CIEDE2000</option>
-              <option value="4">CIE94 Textiles</option>
-              <option value="5">CIE94 GraphicArts</option>
-              <option value="6">
-                Euclidean BT709 NoAlpha (default for RGBQuant)
-              </option>
-              <option value="7">Euclidean BT709</option>
-              <option value="8">Manhattan BT709</option>
+              <option value="8">Manhattan BT.709</option>
+              <option value="11">Manhattan Nommyde</option>
+              <option value="3">CIEDE2000 (slow)</option>
+              <option value="4">CIE94 textiles</option>
+              <option value="5">CIE94 graphic arts</option>
               <option value="9">CMetric</option>
               <option value="10">PNGQuant</option>
-              <option value="11">Manhattan Nommyde</option>
             </select>
           </label>
-          <label>
-            Quantization method
-            <select name="palette">
-              <option value="1" selected>neuquant (Original, Integer)</option>
-              <option value="2">rgbquant</option>
-              <option value="3">wuquant</option>
-              <option value="4">neuquant (Floating Point)</option>
-            </select>
-          </label>
-          <label>
-            Palette-to-image method
-            <select name="image">
-              <option value="1" selected>Nearest (Simple)</option>
-              <option value="2">ErrorDiffusion: Array (Floyd-Steinberg)</option>
-              <option value="4">ErrorDiffusion: Array (Stucki)</option>
-              <option value="5">ErrorDiffusion: Array (Atkinson)</option>
-              <option value="6">ErrorDiffusion: Array (Jarvis)</option>
-              <option value="7">ErrorDiffusion: Array (Burkes)</option>
-              <option value="8">ErrorDiffusion: Array (Sierra)</option>
-              <option value="9">ErrorDiffusion: Array (TwoSierra)</option>
-              <option value="10">ErrorDiffusion: Array (SierraLite)</option>
-              <option value="3">
-                ErrorDiffusion: Array (False Floyd-Steinberg)
-              </option>
-              <option value="11">
-                ErrorDiffusion: Riemersma (Hilbert Curve)
-              </option>
-            </select>
-          </label>
-          <button type="submit">Update</button>
+          <button type="submit" class="primary">Apply</button>
         </form>
+      </section>
 
-        <h2>Images</h2>
-        <label class="file-picker">
-          Use your own image (or drop it anywhere on the page)
-          <input id="file-input" type="file" accept="image/*" multiple />
-        </label>
-        <div id="image-list"></div>
-      </aside>
-
-      <section>
-        <div role="tablist">
-          <button role="tab" aria-selected="true" aria-controls="view-click">
-            Click to compare
-          </button>
-          <button role="tab" aria-selected="false" aria-controls="view-side">
-            Original vs quantized
-          </button>
+      <section class="panel library" aria-label="Images">
+        <div class="images">
+          <h2>Images</h2>
+          <label class="drop">
+            <input id="file-input" type="file" accept="image/*" multiple />
+            <strong>Choose your own images</strong>
+            <span>or drop them anywhere on the page</span>
+          </label>
+          <div id="image-list"></div>
         </div>
-        <p id="status">Select an image.</p>
+      </section>
+
+      <section class="panel stage">
+        <div class="stage-head">
+          <div role="tablist" class="segmented" aria-label="View">
+            <button role="tab" aria-selected="true" aria-controls="view-click">
+              Compare
+            </button>
+            <button role="tab" aria-selected="false" aria-controls="view-side">
+              Side by side
+            </button>
+          </div>
+          <p id="status" aria-live="polite">Pick an image to start.</p>
+        </div>
 
         <div id="view-click" class="view">
-          <figure>
+          <figure class="swatches">
             <figcaption>Palette</figcaption>
             <div class="palette"></div>
           </figure>
-          <figure>
-            <figcaption>
-              Image (hold the mouse button to see the original)
-            </figcaption>
+          <figure class="shot">
+            <figcaption>Result · press and hold to see the original</figcaption>
             <div class="image compare"></div>
           </figure>
         </div>
 
         <div id="view-side" class="view" hidden>
-          <figure>
+          <figure class="swatches">
             <figcaption>Palette</figcaption>
             <div class="palette"></div>
           </figure>
-          <figure>
+          <figure class="shot">
             <figcaption>Original</figcaption>
             <div class="image original"></div>
           </figure>
-          <figure>
-            <figcaption>Quantized</figcaption>
+          <figure class="shot">
+            <figcaption>Result</figcaption>
             <div class="image quantized"></div>
           </figure>
         </div>
       </section>
     </main>
+
+    <footer class="foot">
+      Everything runs in your browser; images are not uploaded. A fork of
+      <a href="https://github.com/ibezkrovnyi/image-quantization"
+        >ibezkrovnyi/image-quantization</a
+      >.
+    </footer>
   </body>
 </html>

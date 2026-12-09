@@ -67,8 +67,9 @@ function readOptions() {
 
 function update() {
   if (!selectedImage) return;
-  const status = $('#status');
-  status.textContent = 'Quantizing...';
+  const status = $<HTMLElement>('#status');
+  status.textContent = 'Quantizing…';
+  status.dataset.state = 'busy';
   // Load a fresh copy so the full-size image is used, not the lazy thumbnail
   const img = new Image();
   img.onload = () => {
@@ -87,6 +88,7 @@ function update() {
           show(result);
         } catch (error) {
           status.textContent = `Error: ${(error as Error).message}`;
+          status.dataset.state = 'error';
           throw error;
         }
       }),
@@ -103,9 +105,11 @@ const drawImage = (container: PointContainer) => {
 type PointContainer = Result['image'];
 
 function show(result: Result) {
-  $('#status').textContent =
-    `${result.palette.getPointContainer().getPointArray().length} colors, ` +
-    `SSIM ${result.ssim.toFixed(2)}, ${result.time} ms`;
+  const status = $<HTMLElement>('#status');
+  status.dataset.state = 'done';
+  status.textContent =
+    `${result.palette.getPointContainer().getPointArray().length} colors · ` +
+    `SSIM ${result.ssim.toFixed(3)} · ${result.time} ms`;
 
   document.querySelectorAll('.palette').forEach((container) => {
     container.replaceChildren(
